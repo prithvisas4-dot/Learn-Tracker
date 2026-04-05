@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prithvi's Career Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080f;--s1:#0d0f1a;--s2:#13151f;--s3:#1a1c28;
+  --bd:rgba(255,255,255,0.06);--bd2:rgba(255,255,255,0.11);
+  --tx:#dfe0ec;--mu:#5c5e75;--mu2:#8b8da8;
+  --ai:#7c6dfa;--bi:#00b4d8;--bld:#f97316;--nb:#e879f9;
+  --gr:#00b894;--am:#fdcb6e;--pk:#fd79a8;--tl:#00cec9;
+  --r6:6px;--r10:10px;--r12:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--tx);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+.bgc{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.bgg{position:absolute;inset:0;background-image:linear-gradient(rgba(124,109,250,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(124,109,250,0.02) 1px,transparent 1px);background-size:52px 52px;}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);animation:of 9s ease-in-out infinite;}
+.o1{width:400px;height:400px;background:rgba(124,109,250,0.055);top:-100px;right:-60px;}
+.o2{width:280px;height:280px;background:rgba(0,180,216,0.04);bottom:150px;left:-50px;animation-delay:3.5s;}
+.o3{width:220px;height:220px;background:rgba(249,115,22,0.035);top:45%;right:6%;animation-delay:6s;}
+@keyframes of{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 20px 100px;}
+
+/* NAV */
+.top-nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0 16px;border-bottom:1px solid var(--bd);margin-bottom:0;gap:12px;flex-wrap:wrap;}
+.nav-logo{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;letter-spacing:-0.01em;}
+.nav-logo em{font-style:normal;color:var(--ai);}
+.nav-tabs{display:flex;gap:4px;background:var(--s1);border:1px solid var(--bd2);border-radius:10px;padding:3px;}
+.ntab{padding:7px 14px;border-radius:8px;border:none;background:transparent;color:var(--mu);font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.ntab:hover{color:var(--tx);}
+.ntab.active{color:#fff;font-weight:500;}
+.ntab.ai.active{background:var(--ai);}
+.ntab.bi.active{background:var(--bi);color:#000;}
+.ntab.bld.active{background:var(--bld);}
+.ntab.nb.active{background:var(--nb);}
+
+/* SECTIONS */
+.sec{display:none;padding-top:28px;}
+.sec.active{display:block;animation:fin 0.25s ease;}
+@keyframes fin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══ TODAY PANEL (always visible at top) ══ */
+.today-banner{background:var(--s1);border:1px solid var(--bd2);border-radius:14px;padding:20px;margin:20px 0;position:relative;overflow:hidden;}
+.today-banner::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--ai),var(--tl),var(--gr));}
+.tb-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.tb-date{font-size:11px;font-family:'DM Mono',monospace;color:var(--mu);text-transform:uppercase;letter-spacing:0.1em;}
+.tb-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-top:4px;}
+.tb-sub{font-size:12px;color:var(--mu2);margin-top:3px;}
+.tb-right{text-align:right;flex-shrink:0;}
+.tb-streak{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--am);}
+.tb-streak-l{font-size:10px;color:var(--mu);font-family:'DM Mono',monospace;text-transform:uppercase;}
+.tb-tasks{display:flex;flex-direction:column;gap:7px;margin-top:16px;}
+.tb-task{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--s2);border:1px solid var(--bd);border-radius:9px;cursor:pointer;transition:all 0.2s;}
+.tb-task:hover{border-color:var(--bd2);}
+.tb-task.tdone{background:rgba(0,184,148,0.04);border-color:rgba(0,184,148,0.2);}
+.tb-chk{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--bd2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all 0.2s;}
+.tb-task.tdone .tb-chk{background:var(--gr);border-color:var(--gr);color:#fff;}
+.tb-task-content{flex:1;min-width:0;}
+.tb-task-name{font-size:13px;font-weight:500;}
+.tb-task-meta{font-size:11px;color:var(--mu);margin-top:2px;}
+.tb-task-tag{font-size:9px;padding:2px 7px;border-radius:20px;font-family:'DM Mono',monospace;text-transform:uppercase;flex-shrink:0;}
+.tag-ai{background:rgba(124,109,250,0.1);color:#a89cf7;border:1px solid rgba(124,109,250,0.18);}
+.tag-bi{background:rgba(0,180,216,0.1);color:var(--bi);border:1px solid rgba(0,180,216,0.18);}
+.tag-bld{background:rgba(249,115,22,0.1);color:#fb923c;border:1px solid rgba(249,115,22,0.18);}
+.tag-nb{background:rgba(232,121,249,0.1);color:var(--nb);border:1px solid rgba(232,121,249,0.18);}
+
+.tb-bottom{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;}
+.tb-btn{padding:8px 14px;border-radius:8px;border:1px solid var(--bd2);background:transparent;color:var(--mu2);font-size:12px;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.tb-btn:hover{border-color:var(--bd2);color:var(--tx);background:var(--s2);}
+.tb-btn.primary{background:var(--ai);border-color:var(--ai);color:#fff;}
+.tb-btn.primary:hover{opacity:0.9;}
+
+/* Catchup alert */
+.catchup-alert{display:none;background:rgba(253,203,110,0.06);border:1px solid rgba(253,203,110,0.2);border-radius:10px;padding:14px 16px;margin-top:12px;}
+.catchup-alert.visible{display:block;}
+.ca-title{font-size:12px;font-weight:500;color:var(--am);}
+.ca-sub{font-size:11px;color:var(--mu2);margin-top:3px;line-height:1.6;}
+
+/* OVERALL PROGRESS */
+.prog-section{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px;}
+.pcard{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:14px 12px;text-align:center;}
+.pcard-n{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;}
+.pcard-l{font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:0.07em;margin-top:2px;}
+.pbar-wrap{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:24px;}
+.pbar-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.pbar-label{font-size:12px;font-weight:500;}
+.pbar-pct{font-size:11px;font-family:'DM Mono',monospace;color:var(--mu2);}
+.pbar{height:4px;background:var(--s3);border-radius:2px;overflow:hidden;margin-bottom:10px;}
+.pbar-fill{height:100%;border-radius:2px;transition:width 0.6s ease;}
+
+/* ══ AI SECTION ══ */
+.month-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:20px;}
+.mtab{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--mu);font-size:11px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:5px;}
+.mtab:hover{color:var(--tx);border-color:var(--bd2);}
+.mtab.active{color:#fff;border-color:transparent;}
+.m-dot{width:6px;height:6px;border-radius:50%;}
+.month-hdr{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-bottom:18px;}
+.mh-tag{font-size:10px;font-family:'DM Mono',monospace;color:var(--mu);text-transform:uppercase;letter-spacing:0.1em;}
+.mh-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-top:4px;}
+.mh-goal{font-size:12px;color:var(--mu2);margin-top:5px;line-height:1.6;max-width:500px;}
+.mh-cert{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:11px;color:var(--gr);background:rgba(0,184,148,0.08);border:1px solid rgba(0,184,148,0.2);padding:4px 10px;border-radius:20px;}
+.wtabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px;}
+.wtab{padding:5px 12px;border-radius:7px;border:1px solid var(--bd);background:transparent;color:var(--mu);font-size:11px;cursor:pointer;transition:all 0.2s;}
+.wtab:hover{color:var(--tx);}
+.wtab.active{background:var(--s2);border-color:var(--bd2);color:var(--tx);}
+.wk-hdr{margin-bottom:12px;}
+.wk-n{font-size:10px;font-family:'DM Mono',monospace;color:var(--mu);text-transform:uppercase;letter-spacing:0.08em;}
+.wk-theme{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-top:2px;}
+.days{display:flex;flex-direction:column;gap:6px;}
+.dcard{background:var(--s1);border:1px solid var(--bd);border-radius:11px;overflow:hidden;transition:border-color 0.2s,transform 0.15s;cursor:pointer;}
+.dcard:hover{border-color:var(--bd2);transform:translateX(2px);}
+.dcard.done{border-color:rgba(0,184,148,0.22);background:rgba(0,184,148,0.025);}
+.dcard.expanded{border-color:rgba(124,109,250,0.32);}
+.dcard.wknd .dlbl{color:var(--tl);}
+.dcard.missed{border-color:rgba(253,203,110,0.25);}
+.dtop{display:flex;align-items:center;gap:11px;padding:12px 15px;}
+.dchk{width:23px;height:23px;border-radius:50%;border:1.5px solid var(--bd2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;font-size:10px;cursor:pointer;}
+.dcard.done .dchk{background:var(--gr);border-color:var(--gr);color:#fff;}
+.dcard.missed .dchk{border-color:rgba(253,203,110,0.4);color:var(--am);font-size:9px;}
+.dlbl{font-family:'DM Mono',monospace;font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:0.08em;min-width:24px;flex-shrink:0;}
+.dcnt{flex:1;min-width:0;}
+.dtpc{font-size:13px;font-weight:500;}
+.ddsc{font-size:11px;color:var(--mu);margin-top:1px;line-height:1.5;}
+.drgt{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.ddur{font-size:10px;color:var(--mu);font-family:'DM Mono',monospace;}
+.tbdg{font-size:9px;padding:2px 6px;border-radius:20px;font-family:'DM Mono',monospace;text-transform:uppercase;}
+.tc{background:rgba(124,109,250,0.1);color:#a89cf7;border:1px solid rgba(124,109,250,0.18);}
+.tk{background:rgba(0,206,201,0.08);color:#00cec9;border:1px solid rgba(0,206,201,0.15);}
+.tb2{background:rgba(249,115,22,0.1);color:#fb923c;border:1px solid rgba(249,115,22,0.18);}
+.tr{background:rgba(253,121,168,0.1);color:#fd79a8;border:1px solid rgba(253,121,168,0.18);}
+.ddetail{display:none;border-top:1px solid var(--bd);padding:16px 15px;animation:sld 0.2s ease;}
+.ddetail.open{display:block;}
+@keyframes sld{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.expl{background:var(--s2);border:1px solid var(--bd);border-radius:9px;padding:14px;}
+.expl h5{font-family:'Syne',sans-serif;font-size:12px;font-weight:600;color:var(--tl);margin-bottom:8px;}
+.expl p{font-size:12px;color:var(--mu2);line-height:1.7;}
+.anlgy{margin-top:10px;padding:8px 10px;background:rgba(124,109,250,0.06);border-left:2px solid var(--ai);border-radius:0 5px 5px 0;font-size:11px;color:#b8b0ff;line-height:1.6;}
+.vlink{display:flex;align-items:center;gap:10px;background:var(--s2);border:1px solid var(--bd);border-radius:9px;padding:11px;text-decoration:none;color:var(--tx);transition:border-color 0.2s;margin-top:9px;}
+.vlink:hover{border-color:rgba(124,109,250,0.3);}
+.vico{width:34px;height:34px;border-radius:6px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;}
+.vmeta{flex:1;min-width:0;}
+.vtl{font-size:11px;font-weight:500;}
+.vsb{font-size:10px;color:var(--mu);margin-top:1px;font-family:'DM Mono',monospace;}
+.anim-panel{background:var(--s2);border:1px solid var(--bd);border-radius:9px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:110px;gap:7px;}
+.anim-lbl{font-size:10px;color:var(--mu);font-family:'DM Mono',monospace;text-align:center;}
+.flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:center;}
+.fbox{padding:4px 8px;border-radius:5px;font-size:10px;font-family:'DM Mono',monospace;}
+.farr{color:var(--mu);font-size:11px;animation:ap 1.5s ease infinite;}
+@keyframes ap{0%,100%{opacity:0.3}50%{opacity:1}}
+
+/* ══ BI SECTION ══ */
+.bi-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px;}
+.bi-cat{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:14px;cursor:pointer;transition:all 0.2s;}
+.bi-cat:hover{border-color:var(--bd2);}
+.bi-cat.active{border-color:rgba(0,180,216,0.35);background:rgba(0,180,216,0.04);}
+.bci{font-size:20px;margin-bottom:7px;}
+.bcn{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;}
+.bcs{font-size:10px;color:var(--mu);margin-top:2px;}
+.bcc{font-size:10px;font-family:'DM Mono',monospace;margin-top:7px;color:var(--bi);}
+.qa-list{display:flex;flex-direction:column;gap:7px;}
+.qa-card{background:var(--s1);border:1px solid var(--bd);border-radius:10px;overflow:hidden;cursor:pointer;transition:border-color 0.2s;}
+.qa-card:hover{border-color:var(--bd2);}
+.qa-card.open-qa{border-color:rgba(0,180,216,0.32);}
+.qa-top{display:flex;align-items:center;gap:10px;padding:13px 15px;}
+.qa-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--mu);min-width:26px;}
+.qa-q{font-size:13px;font-weight:500;flex:1;}
+.qa-diff{font-size:9px;padding:2px 6px;border-radius:20px;font-family:'DM Mono',monospace;text-transform:uppercase;flex-shrink:0;}
+.diff-e{background:rgba(0,184,148,0.1);color:var(--gr);border:1px solid rgba(0,184,148,0.2);}
+.diff-m{background:rgba(253,203,110,0.1);color:var(--am);border:1px solid rgba(253,203,110,0.2);}
+.diff-h{background:rgba(225,112,85,0.1);color:#f0997e;border:1px solid rgba(225,112,85,0.2);}
+.qa-chev{color:var(--mu);font-size:13px;transition:transform 0.2s;flex-shrink:0;}
+.qa-card.open-qa .qa-chev{transform:rotate(180deg);}
+.qa-ans{display:none;border-top:1px solid var(--bd);padding:15px;}
+.qa-ans.open{display:block;animation:sld 0.2s ease;}
+.ans-box{background:var(--s2);border-radius:9px;padding:13px;}
+.ans-label{font-size:9px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.08em;color:var(--bi);margin-bottom:7px;}
+.ans-text{font-size:12px;color:var(--mu2);line-height:1.75;}
+.ans-tip{margin-top:9px;padding:8px 10px;background:rgba(0,180,216,0.05);border-left:2px solid var(--bi);border-radius:0 5px 5px 0;font-size:11px;color:#80d8f0;line-height:1.6;}
+.code-block{background:var(--bg);border:1px solid var(--bd);border-radius:7px;padding:10px;margin-top:9px;font-family:'DM Mono',monospace;font-size:10px;color:#a8d8a8;line-height:1.7;overflow-x:auto;white-space:pre;}
+
+/* ══ BUILDS SECTION ══ */
+.builds-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
+.build-card{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:16px;cursor:pointer;transition:all 0.2s;}
+.build-card:hover{border-color:var(--bd2);}
+.build-card.active{border-color:rgba(249,115,22,0.35);background:rgba(249,115,22,0.03);}
+.build-icon{font-size:26px;margin-bottom:9px;}
+.build-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;}
+.build-desc{font-size:11px;color:var(--mu);margin-top:3px;line-height:1.5;}
+.build-tag{display:inline-block;margin-top:7px;font-size:9px;font-family:'DM Mono',monospace;padding:2px 7px;border-radius:10px;background:rgba(249,115,22,0.1);color:#fb923c;border:1px solid rgba(249,115,22,0.2);}
+.build-prog{margin-top:10px;}
+.build-prog-bar{height:3px;background:var(--s3);border-radius:2px;overflow:hidden;margin-top:5px;}
+.build-prog-fill{height:100%;background:var(--bld);border-radius:2px;transition:width 0.4s ease;}
+.bqa-list{display:flex;flex-direction:column;gap:7px;}
+.bqa-card{background:var(--s1);border:1px solid var(--bd);border-radius:10px;overflow:hidden;cursor:pointer;transition:border-color 0.2s;}
+.bqa-card:hover{border-color:var(--bd2);}
+.bqa-card.open-bqa{border-color:rgba(249,115,22,0.32);}
+.bqa-top{display:flex;align-items:center;gap:10px;padding:13px 15px;}
+.bqa-q{font-size:13px;font-weight:500;flex:1;}
+.bqa-tag{font-size:9px;padding:2px 6px;border-radius:20px;font-family:'DM Mono',monospace;text-transform:uppercase;flex-shrink:0;background:rgba(249,115,22,0.1);color:#fb923c;border:1px solid rgba(249,115,22,0.2);}
+.bqa-chev{color:var(--mu);font-size:13px;transition:transform 0.2s;flex-shrink:0;}
+.bqa-card.open-bqa .bqa-chev{transform:rotate(180deg);}
+.bqa-ans{display:none;border-top:1px solid var(--bd);padding:15px;}
+.bqa-ans.open{display:block;animation:sld 0.2s ease;}
+.bqa-box{background:var(--s2);border-radius:9px;padding:13px;}
+.bqa-label{font-size:9px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.08em;color:#fb923c;margin-bottom:7px;}
+.bqa-text{font-size:12px;color:var(--mu2);line-height:1.75;}
+.bqa-tip{margin-top:9px;padding:8px 10px;background:rgba(249,115,22,0.05);border-left:2px solid var(--bld);border-radius:0 5px 5px 0;font-size:11px;color:#fdba74;line-height:1.6;}
+
+/* ══ NOTIFICATION SECTION ══ */
+.notif-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;}
+.notif-card{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:20px;}
+.notif-card h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:8px;}
+.notif-card p{font-size:12px;color:var(--mu2);line-height:1.7;margin-bottom:14px;}
+.notif-steps{display:flex;flex-direction:column;gap:8px;}
+.notif-step{display:flex;gap:10px;align-items:flex-start;}
+.notif-step-n{width:20px;height:20px;border-radius:50%;background:rgba(124,109,250,0.15);color:#a89cf7;font-size:10px;font-family:'DM Mono',monospace;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.notif-step-t{font-size:12px;color:var(--mu2);line-height:1.6;}
+.copy-box{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:12px;font-family:'DM Mono',monospace;font-size:11px;color:#a8d8a8;line-height:1.6;margin-top:12px;white-space:pre-wrap;word-break:break-all;}
+.copy-btn{display:flex;align-items:center;gap:6px;margin-top:8px;padding:7px 12px;border-radius:7px;border:1px solid var(--bd2);background:transparent;color:var(--mu2);font-size:11px;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.copy-btn:hover{background:var(--s2);color:var(--tx);}
+
+/* SCHEDULE TABLE */
+.sched-table{width:100%;border-collapse:collapse;font-size:12px;}
+.sched-table th{text-align:left;padding:8px 10px;font-weight:500;color:var(--mu2);border-bottom:1px solid var(--bd);font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.06em;}
+.sched-table td{padding:10px;border-bottom:1px solid var(--bd);vertical-align:top;color:var(--mu2);}
+.sched-table tr:last-child td{border-bottom:none;}
+.sched-table tr:hover td{background:rgba(255,255,255,0.02);}
+.sched-day{font-weight:500;color:var(--tx);white-space:nowrap;}
+.sched-time{font-family:'DM Mono',monospace;font-size:10px;color:var(--mu);}
+.sched-tag{display:inline-flex;padding:2px 7px;border-radius:10px;font-size:9px;font-family:'DM Mono',monospace;margin-bottom:2px;}
+
+/* LEGEND */
+.legend{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap;}
+.li{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--mu);}
+.ld{width:6px;height:6px;border-radius:50%;}
+
+/* CONFETTI animation */
+@keyframes confetti{0%{transform:translateY(-10px) rotate(0deg);opacity:1}100%{transform:translateY(60px) rotate(360deg);opacity:0}}
+
+@media(max-width:640px){
+  .dgrid,.notif-grid{grid-template-columns:1fr;}
+  .bi-cats,.builds-grid{grid-template-columns:1fr 1fr;}
+  .prog-section{grid-template-columns:1fr 1fr;}
+  .nav-tabs{flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+<div class="bgc"><div class="bgg"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<div class="wrap">
+
+<!-- TOP NAV -->
+<div class="top-nav">
+  <div class="nav-logo">Prithvi's <em>Career Hub</em></div>
+  <div class="nav-tabs">
+    <button class="ntab ai active" onclick="showSec('ai')">🧠 AI Roadmap</button>
+    <button class="ntab bi" onclick="showSec('bi')">📊 BI Prep</button>
+    <button class="ntab bld" onclick="showSec('bld')">🛠 Your Builds</button>
+    <button class="ntab nb" onclick="showSec('nb')">🔔 Smart Tracker</button>
+  </div>
+</div>
+
+<!-- TODAY BANNER (always shown) -->
+<div class="today-banner" id="todayBanner">
+  <div class="tb-top">
+    <div>
+      <div class="tb-date" id="todayDate">—</div>
+      <div class="tb-title" id="todayTitle">Loading today's plan...</div>
+      <div class="tb-sub" id="todaySub">—</div>
+    </div>
+    <div class="tb-right">
+      <div class="tb-streak" id="streakNum">0</div>
+      <div class="tb-streak-l">day streak 🔥</div>
+    </div>
+  </div>
+  <div class="tb-tasks" id="todayTasks"></div>
+  <div class="catchup-alert" id="catchupAlert">
+    <div class="ca-title">⚡ Catch-up mode active</div>
+    <div class="ca-sub" id="catchupText">—</div>
+  </div>
+  <div class="tb-bottom">
+    <button class="tb-btn primary" onclick="markTodayDone()">✓ Mark all done for today</button>
+    <button class="tb-btn" onclick="skipToday()">⏭ Skip today (personal reason)</button>
+    <button class="tb-btn" onclick="showSec('nb')">🔔 Set up reminders</button>
+  </div>
+</div>
+
+<!-- ════ AI SECTION ════ -->
+<div class="sec active" id="sec-ai">
+  <div class="prog-section" id="progCards"></div>
+  <div class="pbar-wrap" id="monthBars"></div>
+  <div class="month-tabs" id="monthTabs"></div>
+  <div id="monthContent"></div>
+  <div class="legend">
+    <div class="li"><div class="ld" style="background:#a89cf7"></div>Concept</div>
+    <div class="li"><div class="ld" style="background:#00cec9"></div>Hands-on</div>
+    <div class="li"><div class="ld" style="background:#fb923c"></div>Build</div>
+    <div class="li"><div class="ld" style="background:#fd79a8"></div>Reflect</div>
+  </div>
+</div>
+
+<!-- ════ BI SECTION ════ -->
+<div class="sec" id="sec-bi">
+  <div style="margin-bottom:20px;">
+    <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#80d8f0;">BI Senior Analyst Interview Prep</div>
+    <div style="font-size:12px;color:var(--mu2);margin-top:5px;">SQL · Tableau · Alteryx · Stakeholder scenarios · Apply for these roles NOW while building AI skills in parallel.</div>
+  </div>
+  <div class="bi-cats" id="biCats"></div>
+  <div id="biQA"></div>
+</div>
+
+<!-- ════ BUILDS SECTION ════ -->
+<div class="sec" id="sec-bld">
+  <div style="margin-bottom:20px;">
+    <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fb923c;">Your Builds as Interview Answers</div>
+    <div style="font-size:12px;color:var(--mu2);margin-top:5px;">Neural Architect is your priority build. PreRoute and Workways are supporting projects. Track weekend progress here.</div>
+  </div>
+  <div class="builds-grid" id="buildsGrid"></div>
+  <div id="buildsQA"></div>
+</div>
+
+<!-- ════ SMART TRACKER SECTION ════ -->
+<div class="sec" id="sec-nb">
+  <div style="margin-bottom:20px;">
+    <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--nb);">Smart Tracker & Reminders</div>
+    <div style="font-size:12px;color:var(--mu2);margin-top:5px;">Set up morning reminders on your phone · Email yourself a weekly plan · Never lose your place.</div>
+  </div>
+
+  <!-- WEEKLY SCHEDULE -->
+  <div style="background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:20px;margin-bottom:20px;">
+    <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:4px;">Your weekly schedule</div>
+    <div style="font-size:11px;color:var(--mu2);margin-bottom:16px;">Designed so AI learning and BI prep never compete — they run in parallel on separate time slots.</div>
+    <table class="sched-table">
+      <thead><tr><th>Day</th><th>Time slot</th><th>What you do</th><th>Hours</th></tr></thead>
+      <tbody>
+        <tr><td class="sched-day">Mon</td><td class="sched-time">9–10pm</td><td><span class="sched-tag tag-ai" style="background:rgba(124,109,250,0.1);color:#a89cf7;border:1px solid rgba(124,109,250,0.2);">AI concept</span> Study one new AI concept</td><td>1h</td></tr>
+        <tr><td class="sched-day"></td><td class="sched-time">10–10:30pm</td><td><span class="sched-tag tag-bi" style="background:rgba(0,180,216,0.08);color:var(--bi);border:1px solid rgba(0,180,216,0.15);">BI prep</span> 2–3 SQL or Tableau interview Q&amp;As</td><td>30m</td></tr>
+        <tr><td class="sched-day">Tue</td><td class="sched-time">9–10pm</td><td><span class="sched-tag tag-ai" style="background:rgba(124,109,250,0.1);color:#a89cf7;border:1px solid rgba(124,109,250,0.2);">AI hands-on</span> Code along with tutorial</td><td>1h</td></tr>
+        <tr><td class="sched-day"></td><td class="sched-time">10–10:30pm</td><td><span class="sched-tag tag-bi" style="background:rgba(0,180,216,0.08);color:var(--bi);border:1px solid rgba(0,180,216,0.15);">BI prep</span> Tableau or scenario questions</td><td>30m</td></tr>
+        <tr><td class="sched-day">Wed</td><td class="sched-time">9–10pm</td><td><span class="sched-tag tag-ai" style="background:rgba(124,109,250,0.1);color:#a89cf7;border:1px solid rgba(124,109,250,0.2);">AI concept</span> Study + take notes</td><td>1h</td></tr>
+        <tr><td class="sched-day"></td><td class="sched-time">10–10:30pm</td><td><span class="sched-tag tag-bi" style="background:rgba(0,180,216,0.08);color:var(--bi);border:1px solid rgba(0,180,216,0.15);">BI prep</span> LeetCode SQL easy/medium</td><td>30m</td></tr>
+        <tr><td class="sched-day">Thu</td><td class="sched-time">9–10pm</td><td><span class="sched-tag tag-ai" style="background:rgba(124,109,250,0.1);color:#a89cf7;border:1px solid rgba(124,109,250,0.2);">AI build</span> Apply concept to your project</td><td>1h</td></tr>
+        <tr><td class="sched-day"></td><td class="sched-time">10–10:30pm</td><td><span class="sched-tag tag-bi" style="background:rgba(0,180,216,0.08);color:var(--bi);border:1px solid rgba(0,180,216,0.15);">BI prep</span> Mock scenario or analytic case</td><td>30m</td></tr>
+        <tr><td class="sched-day">Fri</td><td class="sched-time">9–10:30pm</td><td><span class="sched-tag tag-ai" style="background:rgba(124,109,250,0.1);color:#a89cf7;border:1px solid rgba(124,109,250,0.2);">AI reflect</span> Week review, note 5 things you learned</td><td>1.5h</td></tr>
+        <tr><td class="sched-day" style="color:var(--tl)">Sat</td><td class="sched-time">10am–3pm</td><td><span class="sched-tag tag-bld" style="background:rgba(249,115,22,0.1);color:#fb923c;border:1px solid rgba(249,115,22,0.2);">BUILD</span> Neural Architect (priority) or AI hands-on</td><td>5h</td></tr>
+        <tr><td class="sched-day" style="color:var(--tl)">Sun</td><td class="sched-time">10am–12pm</td><td><span class="sched-tag tag-bi" style="background:rgba(0,180,216,0.08);color:var(--bi);border:1px solid rgba(0,180,216,0.15);">BI prep</span> Mock interview or SQL timed test</td><td>2h</td></tr>
+        <tr><td></td><td class="sched-time">12pm–3pm</td><td><span class="sched-tag tag-bld" style="background:rgba(249,115,22,0.1);color:#fb923c;border:1px solid rgba(249,115,22,0.2);">BUILD</span> PreRoute / Workways or rest if needed</td><td>3h</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:12px;padding:10px 12px;background:rgba(124,109,250,0.06);border-left:2px solid var(--ai);border-radius:0 6px 6px 0;font-size:11px;color:#b8b0ff;line-height:1.65;">
+      <strong style="color:#a89cf7">Rule:</strong> Weeknights = consume (concept + BI prep). Weekends = create (build + BI mock). Never try to learn AND build on the same weeknight. That's how burnout happens by week 3.
+    </div>
+  </div>
+
+  <div class="notif-grid">
+    <!-- Morning reminder -->
+    <div class="notif-card">
+      <h3>📱 Morning reminder on Android</h3>
+      <p>Set a 7:30am daily alarm with this title so you see today's task before you open Instagram.</p>
+      <div class="notif-steps">
+        <div class="notif-step"><div class="notif-step-n">1</div><div class="notif-step-t">Open <strong style="color:var(--tx)">Google Clock</strong> → tap + → set time to <strong style="color:var(--tx)">7:30 AM</strong></div></div>
+        <div class="notif-step"><div class="notif-step-n">2</div><div class="notif-step-t">In Label, type: <strong style="color:var(--tx)">"Open Career Hub → check today's task"</strong></div></div>
+        <div class="notif-step"><div class="notif-step-n">3</div><div class="notif-step-t">Set repeat: <strong style="color:var(--tx)">Every day</strong></div></div>
+        <div class="notif-step"><div class="notif-step-n">4</div><div class="notif-step-t">Add a second alarm at <strong style="color:var(--tx)">9:00 PM</strong> labelled "Study time — no excuses"</div></div>
+      </div>
+      <div style="margin-top:14px;padding:10px 12px;background:rgba(0,184,148,0.06);border-left:2px solid var(--gr);border-radius:0 6px 6px 0;font-size:11px;color:#80f0cc;line-height:1.6;">
+        💡 Save this page to your Android home screen: tap the browser menu → "Add to Home Screen". It opens like an app with one tap.
+      </div>
+    </div>
+
+    <!-- Weekly email -->
+    <div class="notif-card">
+      <h3>📧 Weekly plan email to yourself</h3>
+      <p>Every Sunday night, send yourself this week's plan. Takes 2 minutes. You'll actually do the things you have written down.</p>
+      <div class="notif-steps">
+        <div class="notif-step"><div class="notif-step-n">1</div><div class="notif-step-t">Click the button below to generate this week's plan</div></div>
+        <div class="notif-step"><div class="notif-step-n">2</div><div class="notif-step-t">Copy and paste into Gmail → send to yourself</div></div>
+        <div class="notif-step"><div class="notif-step-n">3</div><div class="notif-step-t">Star the email → check it every morning</div></div>
+      </div>
+      <button class="tb-btn primary" style="margin-top:14px;width:100%;" onclick="generateWeekEmail()">Generate this week's plan email</button>
+      <div class="copy-box" id="weekEmailBox" style="display:none;margin-top:10px;"></div>
+      <button class="copy-btn" id="copyEmailBtn" style="display:none;" onclick="copyEmail()">📋 Copy to clipboard</button>
+    </div>
+  </div>
+
+  <!-- Google Calendar / Reminder shortcut -->
+  <div style="background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:20px;margin-bottom:20px;">
+    <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:8px;">📅 Add to Google Calendar (one click)</div>
+    <div style="font-size:12px;color:var(--mu2);margin-bottom:14px;">These links create recurring calendar events for your weeknight and weekend sessions. Tap → Add to Calendar → Done.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=AI+Study+%7C+Prithvi&details=Open+Career+Hub+and+complete+today%27s+AI+task&recur=RRULE:FREQ%3DWEEKLY;BYDAY%3DMO,TU,WE,TH,FR&dates=20240101T210000/20240101T220000" target="_blank" class="tb-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">📅 Weeknight AI study (9–10pm)</a>
+      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=BI+Interview+Prep&details=Open+Career+Hub+BI+section+and+complete+3+Q%26As&recur=RRULE:FREQ%3DWEEKLY;BYDAY%3DMO,TU,WE,TH&dates=20240101T220000/20240101T223000" target="_blank" class="tb-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">📅 BI prep (10–10:30pm)</a>
+      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Neural+Architect+Build+Day+%F0%9F%A7%A0&details=Weekend+build+session+%E2%80%94+Neural+Architect+priority&recur=RRULE:FREQ%3DWEEKLY;BYDAY%3DSA&dates=20240106T100000/20240106T150000" target="_blank" class="tb-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">📅 Saturday build (10am–3pm)</a>
+    </div>
+  </div>
+
+  <!-- Catch-up logic explained -->
+  <div style="background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:20px;">
+    <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:8px;">⚡ How catch-up works</div>
+    <div style="font-size:12px;color:var(--mu2);line-height:1.7;margin-bottom:14px;">Life happens. Missing a day is fine. The tracker is your friend, not your boss. Here's the logic:</div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="width:28px;height:28px;border-radius:50%;background:rgba(0,184,148,0.15);color:var(--gr);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">1</div>
+        <div style="font-size:12px;color:var(--mu2);line-height:1.65;"><strong style="color:var(--tx)">Miss 1 day:</strong> The missed task rolls over to tomorrow as a catch-up item (shown in amber). Takes priority over new tasks. You split the catch-up across morning and evening.</div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="width:28px;height:28px;border-radius:50%;background:rgba(253,203,110,0.1);color:var(--am);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">2</div>
+        <div style="font-size:12px;color:var(--mu2);line-height:1.65;"><strong style="color:var(--tx)">Miss 2–3 days:</strong> The tracker shows a "catch-up weekend" prompt. You use one Saturday to compress missed weekday tasks. Weekend sessions are longer so they absorb 1 week of missed content comfortably.</div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="width:28px;height:28px;border-radius:50%;background:rgba(225,112,85,0.1);color:#f0997e;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">3</div>
+        <div style="font-size:12px;color:var(--mu2);line-height:1.65;"><strong style="color:var(--tx)">Miss a full week:</strong> Do not try to catch up everything — just restart from where you left off. The roadmap is flexible. Missing 1 week pushes you from 6 months to 6.5 months. That's fine. Consistency beats speed.</div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="width:28px;height:28px;border-radius:50%;background:rgba(124,109,250,0.12);color:#a89cf7;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">✓</div>
+        <div style="font-size:12px;color:var(--mu2);line-height:1.65;"><strong style="color:var(--tx)">If you complete 2 tasks in 1 day:</strong> The tracker marks both done and advances your schedule. It notes you are ahead and gives you a lighter next day automatically.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+<script>
+// ═══════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════
+
+const MCOLORS = ['#6c5ce7','#00cec9','#e17055','#c8a200','#fd79a8','#00b894'];
+
+const AI_MONTHS = [
+  { id:1, label:'AI Foundations', color:'#6c5ce7',
+    goal:'Understand LLMs, write API calls, build a RAG pipeline, and learn agentic patterns — with analogies from your Tableau/BI world.',
+    cert:'DeepLearning.AI — Prompt Engineering for Developers (free)',
+    weeks:[
+      { theme:'How AI actually works', days:[
+        {day:'Mon',topic:'What is an LLM?',desc:'Tokens, prediction, why ChatGPT is not magic',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=zjkBMFhNj_g',vl:'3Blue1Brown: But what is a GPT?',explain:'An LLM predicts the next token based on everything before it. Trained on billions of sentences. No magic — extraordinary pattern completion at scale.',analogy:'Phone autocomplete trained on every book and website ever written, scaled 1000x.'},
+        {day:'Tue',topic:'Prompting basics',desc:'System prompts, temperature, user turns — your levers',dur:'1h',type:'c',video:'https://learn.deeplearning.ai/courses/chatgpt-prompt-eng',vl:'DeepLearning.AI Prompt Engineering (free)',explain:'System prompt = role. User turn = your message. Temperature = creativity dial (0 precise, 1 creative). These three levers are 80% of prompt engineering.',analogy:'System prompt is the job description you give an employee before they start.'},
+        {day:'Wed',topic:'Python in 1 hour',desc:'Variables, loops, functions — just enough to call an API',dur:'1h',type:'k',video:'https://www.youtube.com/watch?v=kqtD5dpn9C8',vl:'Python for Beginners (freeCodeCamp)',explain:'You need 5 things: variables, loops, functions, strings, pip install. You are not becoming a developer — you are becoming someone who can command a machine.',analogy:'Python is Excel formulas without the grid.'},
+        {day:'Thu',topic:'First Claude API call',desc:'Call Claude from Python. Print a response. Feel it.',dur:'1h',type:'b',video:'https://docs.anthropic.com/en/api/getting-started',vl:'Anthropic: API Quickstart',explain:'Send a JSON request with your prompt, get back a response. You are the customer, Claude is the kitchen.',analogy:'Ordering food at a restaurant. You write the order, kitchen cooks, food arrives.'},
+        {day:'Fri',topic:'Prompt patterns',desc:'Zero-shot, few-shot, chain-of-thought with live examples',dur:'1h',type:'c',video:'https://learn.deeplearning.ai/courses/chatgpt-prompt-eng',vl:'DeepLearning.AI Prompt Engineering',explain:'Zero-shot = just ask. Few-shot = show examples first. Chain-of-thought = say "think step by step". These three solve 90% of prompting problems.',analogy:'"Show your working" — what you tell a junior analyst. That is chain-of-thought.'},
+        {day:'Sat',topic:'Build: chatbot with memory',desc:'CLI chatbot that remembers conversation history in Python',dur:'3h',type:'b',video:'https://docs.anthropic.com/en/docs/build-with-claude/overview',vl:'Anthropic: Build with Claude',explain:'Memory = send full message history every time. Keep an array, append each turn, send the whole thing. That is all conversation memory is.',analogy:'CC-ing someone on all previous emails in the thread.'},
+        {day:'Sun',topic:'Consolidation + Neural Architect',desc:'3Blue1Brown ep 1-3 · advance Neural Architect UI',dur:'4h',type:'b',video:'https://www.youtube.com/watch?v=aircAruvnKk',vl:'3Blue1Brown: Neural Networks',explain:'Sunday is your Neural Architect day. Watch the video first (1.5h), then spend 2.5h on your priority build. Today: review the orbital map and add one new interaction.',analogy:'Drawing forces processing. Then apply what you learned to your actual build.'}
+      ]},
+      { theme:'RAG — AI that knows your data', days:[
+        {day:'Mon',topic:'What is RAG?',desc:'Retrieval Augmented Generation — AI that reads your documents',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=T-D1OfcDW1M',vl:'IBM: What is RAG?',explain:'Store documents in a searchable database. When a question comes in, find relevant chunks, give them to Claude with the question. Claude answers from your actual data.',analogy:'A research assistant who finds the right page fast and summarises it.'},
+        {day:'Tue',topic:'Embeddings explained',desc:'How text becomes coordinates in meaning-space',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=wgfSDrqYMJ4',vl:'Embeddings explained visually',explain:'An embedding is 1536 numbers representing text meaning. Similar sentences = nearby coordinates. Search finds related content by finding nearby coordinates.',analogy:'A map where "dog" and "puppy" are close. "Dog" and "tax return" are far apart.'},
+        {day:'Wed',topic:'Vector databases',desc:'Chroma and Pinecone — storing and searching embeddings',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=klTvEwg3oJ4',vl:'Vector DBs in 10 mins',explain:'A vector DB stores number-coordinates and finds the N most similar to a query. Similarity match, not exact match.',analogy:'Normal DB: find WHERE name = "X". Vector DB: find rows MOST SIMILAR TO this sentence.'},
+        {day:'Thu',topic:'Build: RAG pipeline pt 1',desc:'Load PDF, chunk it, embed it, store in Chroma',dur:'1h',type:'b',video:'https://www.youtube.com/watch?v=tcqEUSNCn8I',vl:'LangChain RAG tutorial',explain:'Load document → split into chunks → embed each chunk → store in Chroma. You are building the indexed library your AI will search.',analogy:'Cutting a textbook into paragraphs, giving each a map coordinate.'},
+        {day:'Fri',topic:'RAG pipeline pt 2',desc:'Query DB, send context to Claude, get grounded answers',dur:'1h',type:'b',video:'https://www.youtube.com/watch?v=tcqEUSNCn8I',vl:'LangChain RAG tutorial (cont.)',explain:'Embed the question → find 3 most similar chunks → send chunks + question to Claude → grounded answer. No hallucination.',analogy:'Find relevant pages → give to Claude → Claude answers from those pages only.'},
+        {day:'Sat',topic:'RAG on Tableau data + Neural Architect',desc:'Feed a Tableau CSV into RAG · advance Neural Architect AI layer',dur:'3h',type:'b',video:'https://www.youtube.com/watch?v=vw-KWfKwvTQ',vl:'LangChain + CSV agent',explain:'Morning: export Tableau CSV, load into RAG, ask business questions (1.5h). Afternoon: add the RAG pattern you just learned into Neural Architect as the path-recommendation backend (1.5h).',analogy:'Your Tableau data becomes something the AI can reason about.'},
+        {day:'Sun',topic:'Teach-back + Neural Architect',desc:'Write 300-word RAG explanation · continue Neural Architect build',dur:'4h',type:'r',video:null,vl:null,explain:'Morning: write 300 words explaining RAG as if to a non-technical manager (1h). Afternoon: Neural Architect build session (3h). Today: focus on the skill-filter tabs or Path Wizard.',analogy:'Feynman technique first. Then build. Teaching cements understanding before applying it.'}
+      ]},
+      { theme:'Agents — AI that takes actions', days:[
+        {day:'Mon',topic:'What is an AI agent?',desc:'Beyond chatbots — AI that plans, acts, and loops',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=F8NKVhkZZWI',vl:'IBM: What are AI Agents?',explain:'Agent = LLM + tools + a loop. Think → do → observe result → think again — until the task is done.',analogy:'A chatbot answers one question. An agent reads your email, makes the calls, writes the report, sends it.'},
+        {day:'Tue',topic:'Tool use + function calling',desc:'Giving Claude the ability to call your functions',dur:'1h',type:'c',video:'https://docs.anthropic.com/en/docs/tool-use',vl:'Anthropic: Tool use docs',explain:'Define a function, describe it to Claude in JSON. Claude decides when to call it. You execute it and return the result.',analogy:'Giving a consultant access to your CRM. They know how to request data, not store it themselves.'},
+        {day:'Wed',topic:'LangChain agents + ReAct',desc:'Reason + Act — the loop that makes agents feel intelligent',dur:'1h',type:'k',video:'https://www.youtube.com/watch?v=zt1PfZBNJyQ',vl:'LangChain Agents crash course',explain:'ReAct = Reason, Act, Observe, repeat. The agent thinks what to do, does it, sees the result, thinks again.',analogy:'How you solve a hard problem at work. Think → try → observe → adjust. Agents do this in milliseconds.'},
+        {day:'Thu',topic:'Build: BI + web search agent',desc:'Agent that searches web AND queries your Tableau data',dur:'1h',type:'b',video:'https://www.youtube.com/watch?v=DjuXACWYkkU',vl:'Build an AI agent from scratch',explain:'Two tools: web_search and query_my_data. Ask: "What is the industry benchmark for our metric, and how do we compare?" The agent finds both and synthesises.',analogy:'Your first junior analyst bot. 20-minute research task in 30 seconds.'},
+        {day:'Fri',topic:'Design agents for your builds',desc:'Map where Neural Architect and PreRoute should use agents',dur:'1h',type:'r',video:'https://www.youtube.com/watch?v=sal78ACtGTc',vl:'Agentic design patterns (DeepLearning.AI)',explain:'Design day. Where in Neural Architect does a user need AI to DO something? Where in PreRoute does an agent replace a manual step?',analogy:'Architects draw before building. Today is drawing board day.'},
+        {day:'Sat',topic:'Build: Neural Architect agent layer',desc:'Add an agentic feature to Neural Architect — your priority build',dur:'5h',type:'b',video:'https://www.youtube.com/watch?v=zt1PfZBNJyQ',vl:'LangGraph intro',explain:'Full Saturday build session on Neural Architect. Add the agent that: takes user profile → searches Google AI tool docs → recommends a personalised path. This is the core AI feature of your flagship build.',analogy:'Your biggest build day this month. Treat it like a proper work sprint.'},
+        {day:'Sun',topic:'Portfolio case study + PreRoute',desc:'Write Neural Architect architecture doc · advance PreRoute',dur:'4h',type:'r',video:null,vl:null,explain:'Morning (2h): document Neural Architect as an architecture case study — problem, decisions, tools, outcomes. Afternoon (2h): advance PreRoute one meaningful feature.',analogy:'Architecture drawings before photos. The doc is what you show in interviews.'}
+      ]},
+      { theme:'Vocabulary + confidence lock-in', days:[
+        {day:'Mon',topic:'AI vocabulary masterclass',desc:'Every term: tokens, context window, RLHF, grounding, fine-tuning',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=zjkBMFhNj_g',vl:'AI glossary deep dive',explain:'Learn and actually mean: tokens, context window, temperature, RLHF, grounding, hallucination, inference, embedding, vector, RAG, agent, tool use.',analogy:'Vocabulary is the filter. Use the words correctly or get dismissed before you finish your sentence.'},
+        {day:'Tue',topic:'ML intuition — zero maths',desc:'Training, inference, overfitting, loss — pure analogies',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=aircAruvnKk',vl:'ML concepts visually (3Blue1Brown)',explain:'Training = building the model. Inference = using it daily. Overfitting = memorised without understanding. Loss = how wrong the model currently is.',analogy:'Training is 4 years of university. Inference is the exam. Overfitting is memorising past papers.'},
+        {day:'Wed',topic:'AI product thinking',desc:'Frame any business problem as an AI solution',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=sal78ACtGTc',vl:'AI product design patterns',explain:'Identify where AI adds value (not where it is trendy). Choose the right pattern: RAG vs agent vs prompt vs fine-tune. Estimate cost. Present tradeoffs.',analogy:'Like choosing live connection vs extract in Tableau. Use case drives the choice, not trend.'},
+        {day:'Thu',topic:'Explain your builds aloud',desc:'Record yourself explaining Neural Architect in 2 minutes',dur:'1h',type:'r',video:null,vl:null,explain:'Record on your phone. Watch it back. Non-technical person: do they get the problem? Technical person: do they get the architecture? Both must be yes.',analogy:'The best engineers bomb interviews because they cannot explain what they built.'},
+        {day:'Fri',topic:'DeepLearning.AI certificate',desc:'Complete "Prompt Engineering for Developers" — earn the cert',dur:'1h',type:'b',video:'https://learn.deeplearning.ai/courses/chatgpt-prompt-eng',vl:'DeepLearning.AI — free cert',explain:'Finish remaining modules and download the certificate. Add to LinkedIn immediately. Free, from Andrew Ng, shareable.',analogy:'A door-opener. Gets you past the first filter in a pile of 200 resumes.'},
+        {day:'Sat',topic:'Neural Architect full sprint',desc:'Major feature push on Neural Architect — priority build day',dur:'5h',type:'b',video:null,vl:null,explain:'Full Saturday on Neural Architect. Today pick the most important incomplete feature and finish it completely. Deploy to Netlify if not already live. Get a shareable URL.',analogy:'Ship it. A live URL is worth more than 10 features in progress.'},
+        {day:'Sun',topic:'Month 1 review + plan Month 2',desc:'Write 5 things you can now explain to a stranger',dur:'4h',type:'r',video:null,vl:null,explain:'Morning: reflection doc (1h) — what clicked, what is fuzzy, what to revisit. Afternoon: advance PreRoute or Workways (3h).',analogy:'Month 1 complete. You started as a BI analyst who had heard of AI. You are ending it as someone who builds with it.'}
+      ]}
+    ]
+  },
+  { id:2, label:'AI Engineering', color:'#00cec9',
+    goal:'LangChain, LangGraph, multi-agent systems, full-stack AI apps. Wire AI properly into your builds. Earn the Google GenAI certificate.',
+    cert:'Google Cloud: Generative AI Fundamentals (free, badge)',
+    weeks:[
+      { theme:'LangChain deep dive', days:[
+        {day:'Mon',topic:'LangChain architecture',desc:'Chains, prompts, parsers, memory — how it all fits',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=1bUy-1hGZpI',vl:'LangChain full course (freeCodeCamp)',explain:'LangChain wraps API calls with reusable components: prompt templates, parsers, chains, memory. Plumbing for AI pipelines.',analogy:'LangChain is to AI what Alteryx is to data pipelines — chain steps without writing everything from scratch.'},
+        {day:'Tue',topic:'Prompt templates + output parsers',desc:'Structured prompts that return clean JSON every time',dur:'1h',type:'k',video:'https://www.youtube.com/watch?v=1bUy-1hGZpI',vl:'LangChain: Prompts and Parsers',explain:'Prompt templates = reusable prompts with variables. Output parsers = force AI to return structured JSON. Essential for reliable production AI features.',analogy:'Parameterised SQL + a schema validator. Define expected structure, enforce it on every output.'},
+        {day:'Wed',topic:'Chains + sequential flows',desc:'Pipe outputs of one LLM call into the next',dur:'1h',type:'k',video:'https://www.youtube.com/watch?v=1bUy-1hGZpI',vl:'LangChain: Chains tutorial',explain:'A chain: step 1 summarises, step 2 extracts key points, step 3 generates recommendations. Each step feeds the next.',analogy:'An Alteryx workflow. Each tool takes input, transforms it, passes to the next. Same mental model.'},
+        {day:'Thu',topic:'Memory management',desc:'Buffer, summary, entity memory — choosing the right type',dur:'1h',type:'k',video:'https://www.youtube.com/watch?v=1bUy-1hGZpI',vl:'LangChain: Memory types',explain:'Buffer = store everything (hits context limits). Summary = compress old conversation. Entity = remember specific named things.',analogy:'Buffer = keeping every email. Summary = weekly digest. Entity = a contact card per person.'},
+        {day:'Fri',topic:'LangChain on your Tableau data',desc:'Natural language → BI answer from your CSV exports',dur:'1h',type:'b',video:'https://www.youtube.com/watch?v=vw-KWfKwvTQ',vl:'LangChain CSV + SQL agents',explain:'Ask natural language business questions about your Tableau data. It writes the query, runs it, returns the answer. Demo-able in any BI + AI interview.',analogy:'"Which store had the biggest drop in Q3?" answered in 3 seconds from your own data.'},
+        {day:'Sat',topic:'Neural Architect LangChain backend',desc:'Replace direct API calls with a proper LangChain pipeline',dur:'5h',type:'b',video:'https://www.youtube.com/watch?v=1bUy-1hGZpI',vl:'LangChain project walkthrough',explain:'Full Saturday: refactor Neural Architect\'s AI features to use a proper LangChain pipeline. Cleaner, more maintainable, more impressive in an interview.',analogy:'Like refactoring a spreadsheet dashboard into a proper Tableau workbook.'},
+        {day:'Sun',topic:'Google GenAI cert start + PreRoute',desc:'Begin Google Cloud GenAI path · advance PreRoute build',dur:'4h',type:'r',video:'https://www.cloudskillsboost.google/paths/118',vl:'Google: Generative AI Learning Path (free)',explain:'Morning: 2 Google GenAI modules (2h). Afternoon: PreRoute feature — add one meaningful AI capability based on what you learned this week (2h).',analogy:'Two things in parallel. The cert gives you credentials. The build gives you proof.'}
+      ]},
+      { theme:'LangGraph + multi-agent systems', days:[
+        {day:'Mon',topic:'Why LangGraph?',desc:'When chains are not enough — stateful, cyclic workflows',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=zt1PfZBNJyQ',vl:'LangGraph intro (official)',explain:'LangGraph = agents with state that loop, branch, and hand off. A chain goes A→B→C. A graph can loop back to A.',analogy:'LangChain is a highway. LangGraph is a road network with roundabouts.'},
+        {day:'Tue',topic:'State machines in LangGraph',desc:'Nodes, edges, conditional routing',dur:'1h',type:'k',video:'https://www.youtube.com/watch?v=zt1PfZBNJyQ',vl:'LangGraph: state machines',explain:'Each node is a function (LLM call, tool call, human input). Conditional edges = "if output contains X, go to Y, else Z".',analogy:'Alteryx branching with a decision tool — except each branch can have AI reasoning.'},
+        {day:'Wed',topic:'Human-in-the-loop',desc:'Pause an agent, get human approval, continue',dur:'1h',type:'k',video:'https://www.youtube.com/watch?v=zt1PfZBNJyQ',vl:'LangGraph: HITL patterns',explain:'Production agents need human checkpoints. LangGraph lets you pause at any node and wait for approval before continuing.',analogy:'An approval workflow in enterprise systems. AI does the work, human signs off.'},
+        {day:'Thu',topic:'Multi-agent orchestration',desc:'Supervisor delegates to specialised sub-agents',dur:'1h',type:'k',video:'https://www.youtube.com/watch?v=zt1PfZBNJyQ',vl:'LangGraph: multi-agent patterns',explain:'Supervisor receives a task, delegates to: research agent, data agent, writing agent. Each does one thing well. Supervisor synthesises.',analogy:'PM delegating to the team. Supervisor = PM, sub-agents = specialists.'},
+        {day:'Fri',topic:'Error handling + retries',desc:'Making agents production-safe from day one',dur:'1h',type:'k',video:'https://www.youtube.com/watch?v=zt1PfZBNJyQ',vl:'LangGraph: error handling',explain:'Agents fail. APIs time out. Build from day one: retry logic, fallbacks, error logging, graceful degradation.',analogy:'Alteryx error handling tools — build for the failure case, not just the happy path.'},
+        {day:'Sat',topic:'Neural Architect multi-agent system',desc:'Supervisor + research agent inside Neural Architect',dur:'5h',type:'b',video:'https://www.youtube.com/watch?v=zt1PfZBNJyQ',vl:'LangGraph project',explain:'Full Saturday on Neural Architect. Build a two-agent system: Research Agent (searches Google AI tool docs) + Recommendation Agent (personalises path). Supervisor coordinates.',analogy:'Your flagship build now has a team of AI analysts working for it.'},
+        {day:'Sun',topic:'Google GenAI cert: complete it + PreRoute',desc:'Finish Google badge · advance PreRoute AI layer',dur:'4h',type:'r',video:'https://www.cloudskillsboost.google/paths/118',vl:'Google: Generative AI path',explain:'Morning: finish remaining Google GenAI modules and claim badge (2h). Add to LinkedIn immediately. Afternoon: PreRoute multi-agent feature (2h).',analogy:'Two credentials on LinkedIn: DeepLearning.AI + Google Cloud. That stack gets you past the first filter.'}
+      ]},
+      { theme:'Full-stack AI apps', days:[
+        {day:'Mon',topic:'Streamlit for AI UIs',desc:'Browser UIs for your AI apps in pure Python',dur:'1h',type:'k',video:'https://www.youtube.com/watch?v=JwSS70SZdyM',vl:'Streamlit crash course',explain:'Streamlit lets you build a browser app for Python AI scripts with almost no HTML/CSS. Text input, button, response area — deployed in 30 minutes.',analogy:'Like Tableau Public but for Python apps.'},
+        {day:'Tue',topic:'FastAPI for AI backends',desc:'Expose your AI pipelines as REST APIs',dur:'1h',type:'k',video:'https://www.youtube.com/watch?v=0sOvCWFmrtA',vl:'FastAPI crash course',explain:'FastAPI wraps any Python function as an API endpoint. Your LangChain pipeline becomes an API other apps can call.',analogy:'A data connection in Tableau. Your AI pipeline becomes a source other tools can query.'},
+        {day:'Wed',topic:'Deploying AI apps free',desc:'Netlify, Railway, Hugging Face Spaces',dur:'1h',type:'k',video:'https://www.youtube.com/watch?v=JwSS70SZdyM',vl:'Deploying Streamlit apps',explain:'Streamlit Community Cloud and Hugging Face Spaces: deploy your Python AI app free with a shareable URL. This is your demo link for interviews.',analogy:'Publishing to Tableau Public vs sharing a .twbx file. Live URL always wins.'},
+        {day:'Thu',topic:'Prompt caching + cost control',desc:'Anthropic prompt caching — reduce API costs by 90%',dur:'1h',type:'c',video:'https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching',vl:'Anthropic: Prompt Caching',explain:'If your system prompt is identical across requests, Anthropic caches it and charges 90% less for repeated tokens. Essential for production RAG.',analogy:'Tableau extract refresh scheduling — run once, cache result, only reprocess what changed.'},
+        {day:'Fri',topic:'Evaluation and testing AI outputs',desc:'How to know your AI pipeline is actually working correctly',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=eSChBFhPaGk',vl:'LLM evaluation patterns',explain:'LLM outputs are non-deterministic. Testing means: ground truth comparisons, LLM-as-judge patterns, regression tests on known inputs.',analogy:'Data quality checks in an Alteryx workflow. Define expected ranges, automate checks, alert on failures.'},
+        {day:'Sat',topic:'Deploy Neural Architect live',desc:'Get a public URL for Neural Architect — your flagship build',dur:'5h',type:'b',video:'https://www.youtube.com/watch?v=JwSS70SZdyM',vl:'Deployment walkthrough',explain:'Full Saturday: deploy Neural Architect with its LangChain backend to a free host. Get a live URL. This is what you share in every interview follow-up email.',analogy:'The difference between saying "I built a dashboard" and sharing a Tableau Public link. Live always wins.'},
+        {day:'Sun',topic:'Month 2 retrospective + PreRoute deploy',desc:'Reflect on Month 2 · deploy PreRoute live',dur:'4h',type:'r',video:null,vl:null,explain:'Morning: write Month 2 retrospective (1h) — what you can now do vs Month 1. Afternoon: deploy PreRoute to a live URL (3h). Two live AI apps on your portfolio now.',analogy:'Two months in. You have two live AI systems. Most people starting AI have zero.'}
+      ]},
+      { theme:'Open source + community', days:[
+        {day:'Mon',topic:'GitHub for AI projects',desc:'Repos, READMEs, and showing your work publicly',dur:'1h',type:'k',video:'https://www.youtube.com/watch?v=RGOj5yH7evk',vl:'Git and GitHub crash course',explain:'Every build on GitHub with a proper README: what it does, how it works, how to run it. Interviewers check this.',analogy:'Like a Tableau Public profile. You show your published work, not just claim you know Tableau.'},
+        {day:'Tue',topic:'Contributing to open source',desc:'Find beginner-friendly AI open source issues',dur:'1h',type:'k',video:'https://www.youtube.com/watch?v=MnUd31TvBoU',vl:'How to contribute to open source',explain:'Find a LangChain or LangGraph issue labelled "good first issue". One merged PR on a major AI repo is stronger than most certificates.',analogy:'Presenting at a Tableau User Group. Community participation signals passion beyond the day job.'},
+        {day:'Wed',topic:'LinkedIn AI content strategy',desc:'What to post, how often, what gets you noticed',dur:'1h',type:'r',video:null,vl:null,explain:'Post one thing per week: a build you shipped, a concept you learned. Use Neural Architect, PreRoute as content. Authenticity beats polish.',analogy:'You already have the content. You just need to start narrating what you build in public.'},
+        {day:'Thu',topic:'Write Neural Architect case study',desc:'Full architecture case study — the document for interviews',dur:'1h',type:'r',video:null,vl:null,explain:'Problem → solution → architecture decisions → tools and why → outcomes → what you would change. One page. Lives on your portfolio site.',analogy:'A consulting engagement summary. Same format as BI project docs — different subject matter.'},
+        {day:'Fri',topic:'AI community in India',desc:'Discord servers, Telegram groups, Mumbai meetups',dur:'1h',type:'c',video:null,vl:null,explain:'Join: Hugging Face Discord, LangChain Discord, AI Builders India (Telegram), 100xEngineers India. Attend one in-person AI meetup in Mumbai this month.',analogy:'Like a Tableau Conference or TUG meetup. The people you meet become referrals and references.'},
+        {day:'Sat',topic:'Portfolio site + Neural Architect polish',desc:'One-page portfolio site · Neural Architect final polish',dur:'5h',type:'b',video:'https://www.youtube.com/watch?v=JwSS70SZdyM',vl:'Portfolio site tutorial',explain:'Morning (3h): build one-page portfolio site: your name, story, three project cards with live demo links, certifications, LinkedIn. Afternoon (2h): Neural Architect polish and any remaining features.',analogy:'Your Tableau Public profile is a portfolio of dashboards. This is a portfolio of AI systems.'},
+        {day:'Sun',topic:'Month 2 complete + Workways',desc:'Reflect · advance Claude Workways',dur:'4h',type:'r',video:null,vl:null,explain:'Morning: Month 2 done reflection (1h) — two certs, three builds, GitHub profile, portfolio site. Afternoon: advance Claude Workways one meaningful feature (3h).',analogy:'Two months in. You are already more AI-credentialed than 90% of BI Senior Analyst applicants.'}
+      ]}
+    ]
+  },
+  { id:3, label:'Solution Architecture', color:'#e17055',
+    goal:'AI system design, cloud services, cost modeling, client communication. The transition from engineer to architect. Start your cloud certification.',
+    cert:'AWS Cloud Practitioner or Azure AI-900 (₹3–5k exam)',
+    weeks:[
+      { theme:'AI system design patterns', days:[
+        {day:'Mon',topic:'Architecture decision framework',desc:'RAG vs fine-tuning vs prompting — when to use each',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=sal78ACtGTc',vl:'AI system design patterns (DeepLearning.AI)',explain:'RAG: use when AI needs private data. Fine-tuning: use for specific style/tone with 1000+ examples. Prompting: use first — it is free and fast.',analogy:'RAG = live Tableau connection. Fine-tuning = custom calculation always applied. Prompting = a filter you add each time.'},
+        {day:'Tue',topic:'Cost modeling for AI',desc:'Token costs, API pricing, infrastructure estimates',dur:'1h',type:'c',video:'https://www.anthropic.com/pricing',vl:'Anthropic pricing + infrastructure costs',explain:'Input vs output token pricing. Claude Sonnet vs Haiku costs. Estimating monthly API cost from daily query volume. Caching strategies to reduce cost 50-90%.',analogy:'Estimating Tableau Server license costs based on user count. Same skill, different numbers.'},
+        {day:'Wed',topic:'Scalability and reliability',desc:'Rate limits, fallbacks, load balancing AI APIs',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=eSChBFhPaGk',vl:'Production AI systems',explain:'API rate limits. What happens when AI is down. Circuit breakers. Queue-based processing. Async vs sync. Questions separating junior from senior architects.',analogy:'Designing Tableau Server for 500 users vs 5. The architecture conversation changes completely at scale.'},
+        {day:'Thu',topic:'Data security + AI governance',desc:'PII handling, prompt injection, data residency',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=sal78ACtGTc',vl:'AI governance and safety',explain:'What data goes into prompts? Who sees AI outputs? How do you prevent prompt injection? What does your AI governance policy say?',analogy:'GDPR compliance for a Tableau dashboard. You have done data governance before — AI governance is the same conversation, new vocabulary.'},
+        {day:'Fri',topic:'Whiteboard a solution',desc:'Given a problem, design the full AI system in 20 minutes',dur:'1h',type:'r',video:null,vl:null,explain:'Mock problem: "A retail client wants AI to answer inventory questions without hallucination." Whiteboard: data flow, RAG pipeline, API design, UI, cost, risks.',analogy:'You have done solution design in BI for 6 years. Same skill — AI components substituted in.'},
+        {day:'Sat',topic:'Architecture case study doc + Neural Architect',desc:'Write full architecture proposal · Neural Architect session',dur:'5h',type:'b',video:null,vl:null,explain:'Morning (3h): write a 2-page architecture proposal for Neural Architect — executive summary, system diagram, components, tech choices and rationale, cost estimate, risks, timeline. Afternoon (2h): implement any feedback from your own review.',analogy:'A consulting engagement deck. You have written these. Now write one where the solution is your own AI build.'},
+        {day:'Sun',topic:'Cloud AI services overview + PreRoute',desc:'Azure/AWS/GCP AI services survey · PreRoute build session',dur:'4h',type:'c',video:'https://www.youtube.com/watch?v=5RqAIE0b8os',vl:'Cloud AI services compared',explain:'Morning: study Azure AI, AWS Bedrock, Google Vertex — when to recommend each (2h). Afternoon: PreRoute build session — wire one feature that uses a cloud service (2h).',analogy:'Knowing Tableau, Power BI, and Looker even if you primarily use Tableau. Client choice drives the tool.'}
+      ]},
+      { theme:'Cloud certification + client communication', days:[
+        {day:'Mon',topic:'AWS Cloud Practitioner prep',desc:'Core AWS concepts for exam and client conversations',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=SOTamWNgDKc',vl:'AWS CCP full course (freeCodeCamp)',explain:'EC2, S3, Lambda, IAM, VPC. You do not configure these — you explain them to clients and recommend which fits an AI workload.',analogy:'Knowing what Tableau Server, Cloud, and Online each do — you recommend, not build.'},
+        {day:'Tue',topic:'AWS AI/ML services',desc:'SageMaker, Bedrock, Rekognition — the AI layer',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=SOTamWNgDKc',vl:'AWS AI services overview',explain:'Bedrock: managed LLM APIs. SageMaker: model training and deployment. Rekognition: image/video AI. Know what each does and when to recommend it.',analogy:'The Tableau product lineup. Prep Data vs Data Management vs Tableau Pulse — different tools, different use cases.'},
+        {day:'Wed',topic:'Presenting AI to non-technical stakeholders',desc:'Explain AI to a CFO. Lead with outcomes not architecture.',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=sal78ACtGTc',vl:'Communicating AI to business leaders',explain:'Business leaders care about: what problem it solves, how much it costs, what the risks are. Lead with outcomes. Architecture is an appendix.',analogy:'Presenting a Tableau dashboard to a business stakeholder — they want the insight, not the calculation.'},
+        {day:'Thu',topic:'Register for cloud exam',desc:'Book AWS CCP or Azure AI-900 — deadline makes you study',dur:'1h',type:'r',video:null,vl:null,explain:'Register on Pearson VUE. Schedule 3 weeks out. A financial commitment (₹3–5k) forces consistent preparation.',analogy:'Pay for the Tableau certification exam before studying. The deadline creates urgency.'},
+        {day:'Fri',topic:'Practice exam: cloud cert',desc:'Take 2 full practice exams. Target 80%+ before the real thing.',dur:'1h',type:'k',video:'https://www.udemy.com/course/aws-certified-cloud-practitioner-new/',vl:'AWS CCP practice exams (Udemy)',explain:'Whizlabs or Udemy practice exams. Review every wrong answer. The exam recycles from a finite question bank.',analogy:'Tableau certification practice sets. Do, review, repeat until patterns are locked in.'},
+        {day:'Sat',topic:'Neural Architect + cloud integration',desc:'Integrate a cloud AI service into Neural Architect',dur:'5h',type:'b',video:null,vl:null,explain:'Full Saturday: wire Neural Architect to a cloud service — Azure AI Search for enhanced RAG, or AWS Bedrock as an alternative LLM backend. Document the architecture decision.',analogy:'This is the most interview-worthy build session yet. "I integrated Azure AI Search into my flagship project" is a specific, credible claim.'},
+        {day:'Sun',topic:'Mock client presentation + PreRoute',desc:'Present Neural Architect architecture to imaginary client · PreRoute session',dur:'4h',type:'r',video:null,vl:null,explain:'Morning (2h): set a 10-minute timer, present Neural Architect as if to a client. Record yourself. What would a CFO ask? Prepare answers. Afternoon (2h): PreRoute — advance one feature.',analogy:'First dress rehearsal for a consulting partner interview.'}
+      ]},
+      { theme:'Resume, LinkedIn, and applications', days:[
+        {day:'Mon',topic:'LinkedIn profile rebuild',desc:'Rewrite headline, summary, and featured section for AI roles',dur:'1h',type:'r',video:null,vl:null,explain:'Headline: "BI Engineering Analyst → AI Solutions Architect | Tableau | LangChain | RAG | 6 Years Analytics". Featured: link to Neural Architect live demo.',analogy:'Your LinkedIn profile is a Tableau dashboard of yourself. Every element adds signal or noise. Simplify ruthlessly.'},
+        {day:'Tue',topic:'Resume rewrite for AI roles',desc:'Reframe 6 years of BI through an AI lens',dur:'1h',type:'r',video:null,vl:null,explain:'"Built automated reporting" → "Designed data pipelines that form the foundation for AI-powered analytics." Reframe, do not lie.',analogy:'Repositioning a "operational report" as an "executive decision-support tool." Same content, different framing.'},
+        {day:'Wed',topic:'Target company research',desc:'Map 10 companies hiring AI + BI roles at ₹18–28 LPA',dur:'1h',type:'r',video:null,vl:null,explain:'Research: Deloitte AI CoE, Infosys Topaz, TCS iON, Accenture AI, Mu Sigma, Fractal, Tiger Analytics, ThoughtWorks. Map JDs to your skills.',analogy:'Mapping client requirements to your Tableau capabilities before a pitch.'},
+        {day:'Thu',topic:'Cold outreach strategy',desc:'How to DM AI team leads and recruiters on LinkedIn',dur:'1h',type:'r',video:null,vl:null,explain:'Template: "Hi [name], I have been following [company]\'s AI work in [specific area]. I am a BI analyst transitioning to AI solutions architecture — I built [specific thing]. Would you have 15 minutes?" Specificity = 60% response rate.',analogy:'A warm introduction to a new client. Specificity is everything.'},
+        {day:'Fri',topic:'Apply to 5 roles today',desc:'First real applications — BI Senior Analyst + AI-adjacent',dur:'1h',type:'b',video:null,vl:null,explain:'Apply to 3 BI Senior Analyst roles (you are ready now) and 2 AI + data roles. Use rebuilt resume. Include portfolio site link. Ship it.',analogy:'Your first 5 applications teach you more than 2 more weeks of prep.'},
+        {day:'Sat',topic:'Cloud cert exam + Neural Architect polish',desc:'Take cloud certification exam · Neural Architect polish',dur:'5h',type:'b',video:null,vl:null,explain:'Morning (2h): cloud certification exam. Afternoon (3h): Neural Architect polish — anything rough, fix it. This is the build that represents you in interviews.',analogy:'Exam morning. Then back to building. Two wins in one Saturday.'},
+        {day:'Sun',topic:'Month 3 reflection + Workways',desc:'Cert earned · applications sent · reflect and plan',dur:'4h',type:'r',video:null,vl:null,explain:'Morning: Month 3 reflection (1h) — cloud cert in hand, applications live, Neural Architect deployed. Afternoon: Workways build session (3h).',analogy:'Three months in. You are a different professional than you were 90 days ago.'}
+      ]},
+      { theme:'Interview preparation sprint', days:[
+        {day:'Mon',topic:'AI architect interview format',desc:'What the interview looks like at Deloitte, Infosys Topaz',dur:'1h',type:'r',video:null,vl:null,explain:'Round 1: HR + background. Round 2: technical AI concepts + system design. Round 3: live case study. Round 4: stakeholder communication. Round 5: CTO.',analogy:'Same structure as BI consulting interview — replace "dashboard design" with "AI system design" in rounds 2 and 3.'},
+        {day:'Tue',topic:'Top 20 AI architect interview Qs',desc:'The questions that repeat across every AI architect interview',dur:'1h',type:'r',video:null,vl:null,explain:'"Explain RAG", "Fine-tune vs RAG?", "How handle PII in AI?", "Design AI for [problem]", "What is your favourite LLM and why?". These recycle.',analogy:'Standard Tableau interview questions. They recycle. Once you know the pattern, you know the exam.'},
+        {day:'Wed',topic:'System design mock: 30 mins',desc:'Design an AI system for a given problem under time pressure',dur:'1h',type:'r',video:null,vl:null,explain:'Mock: "A financial firm wants AI to answer queries from policy documents without hallucination." Design in 30 minutes and present.',analogy:'The consulting case study test. You have done these. The stakes are now ₹25 LPA.'},
+        {day:'Thu',topic:'STAR stories — behavioural round',desc:'6 STAR stories ready for any behavioural question',dur:'1h',type:'r',video:null,vl:null,explain:'Stories: technical challenge solved, stakeholder convinced, project led, failure learned from, decision with incomplete data, biggest achievement. 6 years of material — excavate and structure it.',analogy:'The stories exist. You just need to structure them in STAR and practise until they sound natural, not rehearsed.'},
+        {day:'Fri',topic:'Salary negotiation rehearsal',desc:'Practise ₹18–28 LPA negotiation out loud',dur:'1h',type:'r',video:null,vl:null,explain:'"My current CTC is X. Based on the market and the value I bring — 6 years of domain, three live AI builds, cloud cert — I am targeting Y." Then stop talking.',analogy:'Like negotiating a Tableau enterprise contract. You know your walkaway price. Discomfort disappears with practice.'},
+        {day:'Sat',topic:'Full mock interview: 3 hours + Neural Architect',desc:'Technical + case + behavioural back-to-back · Neural Architect new feature',dur:'5h',type:'r',video:null,vl:null,explain:'Morning (3h): mock interview gauntlet — record, watch, fix two things. Afternoon (2h): add one more feature to Neural Architect based on what you want to demo in interviews.',analogy:'Dress rehearsal. The real thing is less scary when you have done it three times in practice.'},
+        {day:'Sun',topic:'Month 3 complete + all builds review',desc:'Review all three builds · plan final 3 months',dur:'4h',type:'r',video:null,vl:null,explain:'Morning: review all three builds — what is live, what is documented, what is missing (2h). Afternoon: pick one gap in Neural Architect and close it (2h).',analogy:'Halfway point. You are already a different candidate than you were when you started.'}
+      ]}
+    ]
+  },
+  { id:4, label:'Deepening + Job Search', color:'#c8a200',
+    goal:'Advanced RAG, ML intuition, fine-tuning basics. Specialisation chosen. Active job applications. 10+ applications per week.',
+    cert:'Coursera: Machine Learning Specialization by Andrew Ng (audit free)',
+    weeks:[
+      { theme:'Advanced techniques + active applications', days:[
+        {day:'Mon',topic:'Advanced RAG patterns',desc:'Hybrid search, reranking, query rewriting',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=tcqEUSNCn8I',vl:'Advanced RAG (LlamaIndex)',explain:'Basic RAG = top-k chunks. Advanced RAG: hybrid search (keyword + semantic), reranking (re-order by relevance), query rewriting (improve question before searching).',analogy:'Moving from a basic Tableau filter to a dynamic parameter with an action filter.'},
+        {day:'Tue',topic:'Fine-tuning basics',desc:'When to fine-tune, how to prepare data, what it costs',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=sal78ACtGTc',vl:'Fine-tuning vs RAG (Weights & Biases)',explain:'Fine-tune when: specific style needed, knowledge is static, 1000+ labelled examples exist. Use RAG when: knowledge changes, data is private, budget is limited.',analogy:'Fine-tuning is building a custom Tableau data source with embedded business logic. RAG is a live connection.'},
+        {day:'Wed',topic:'ML intuition — the real version',desc:'Training, validation, test sets. Bias vs variance.',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=aircAruvnKk',vl:'3Blue1Brown: Neural Networks full playlist',explain:'Training set: model learns. Validation: tune hyperparameters. Test: true performance measure (look at it once). Overfitting: good on training, bad on test.',analogy:'Training set = historical Tableau data. Validation = held-out month to tune. Test = live dashboard. Never tune to the test.'},
+        {day:'Thu',topic:'Apply to 5 roles today',desc:'10 applications per week is your target from Month 4 onwards',dur:'1h',type:'b',video:null,vl:null,explain:'Apply to 3 BI Senior Analyst + 2 AI-adjacent roles. Track in a spreadsheet: company, role, date, response, stage, next step. Volume is the variable most people underestimate.',analogy:'Like a sales pipeline. Volume in, conversion rate matters, close rate is your goal.'},
+        {day:'Fri',topic:'Interview pipeline review',desc:'How many applications, responses, and rounds are active?',dur:'1h',type:'r',video:null,vl:null,explain:'Review your tracker: what is working, what is not. If no responses in 2 weeks — adjust resume framing or increase volume. One variable at a time.',analogy:'A Tableau funnel analysis of your job search pipeline. You cannot optimise what you do not measure.'},
+        {day:'Sat',topic:'Advanced RAG on Neural Architect + interview',desc:'Upgrade Neural Architect RAG · mock interview if scheduled',dur:'5h',type:'b',video:'https://www.youtube.com/watch?v=tcqEUSNCn8I',vl:'Advanced RAG tutorial',explain:'Morning (3h): replace basic vector search with hybrid search + reranker in Neural Architect. Measure improvement. Afternoon (2h): PreRoute feature or mock interview if you have one scheduled.',analogy:'Like upgrading from basic Tableau filters to context filters and parameter actions.'},
+        {day:'Sun',topic:'Month 4 week 1 reflect + Workways',desc:'Advanced RAG done · job search started · Workways session',dur:'4h',type:'r',video:null,vl:null,explain:'Morning: reflect on job search traction (1h) — applications sent, responses received, what to change. Afternoon: Workways build session (3h).',analogy:'Four months in. The compound effect is starting to show.'}
+      ]},
+      { theme:'Specialisation + portfolio finalisation', days:[
+        {day:'Mon',topic:'BI + AI hybrid specialist positioning',desc:'The most defensible position in the Indian market right now',dur:'1h',type:'r',video:null,vl:null,explain:'BI + AI hybrid: 6 years domain depth + Tableau + SQL + AI engineering. This niche is underserved. Companies want someone who knows the business AND builds the AI layer.',analogy:'Like being the person who knows both Tableau Server administration AND dashboard design. Rare. Highly valued.'},
+        {day:'Tue',topic:'Portfolio final audit',desc:'Every build polished, documented, and live',dur:'1h',type:'b',video:null,vl:null,explain:'Neural Architect: live, documented, README done. PreRoute: live, case study written. Workways: live, documented. Portfolio site: all three linked. One-pagers: all three ready.',analogy:'Final quality check before go-live. Everything is clean. Everything has a clear description.'},
+        {day:'Wed',topic:'Certificate verification on LinkedIn',desc:'All certs visible, organised, with descriptions',dur:'1h',type:'r',video:null,vl:null,explain:'Visible on LinkedIn: DeepLearning.AI, Google GenAI, Cloud cert. Add descriptions explaining what you can do with each.',analogy:'Updating your Tableau skills section after a cert. Each one filters you into a different search result bucket.'},
+        {day:'Thu',topic:'Apply to 5 more roles',desc:'Consistent application pace — never stop applying',dur:'1h',type:'b',video:null,vl:null,explain:'Apply with rebuilt resume + portfolio link + one-pager. Aim for at least 2 first-round screenings this week.',analogy:'The ones who apply consistently are the ones who land. Same rule as a consistent Tableau dashboard update cadence.'},
+        {day:'Fri',topic:'Referral outreach',desc:'Ask 5 people in your network for a referral or intro',dur:'1h',type:'r',video:null,vl:null,explain:'"Hi [name], I am targeting AI + data roles at [company]. If you know anyone there, an introduction would mean a lot." Referrals bypass the resume filter.',analogy:'A warm intro to a new client. Worth 10 cold applications.'},
+        {day:'Sat',topic:'Neural Architect capstone feature + interview',desc:'Final major feature for Neural Architect · real interview if scheduled',dur:'5h',type:'b',video:null,vl:null,explain:'Full Saturday: pick the one feature that makes Neural Architect most impressive in a demo and finish it completely. This is your interview showcase piece.',analogy:'The feature that makes a stakeholder say "wow, I did not know it could do that."'},
+        {day:'Sun',topic:'Month 4 week 2 reflect + PreRoute finalise',desc:'Where is the job search? PreRoute to live and documented.',dur:'4h',type:'r',video:null,vl:null,explain:'Morning: job search review — first round calls? Adjust approach if needed (1h). Afternoon: get PreRoute fully live and documented (3h).',analogy:'Two months to go. The foundation is solid. Now it is execution.'}
+      ]},
+      { theme:'Mock interviews + offer preparation', days:[
+        {day:'Mon',topic:'Technical interview deepening',desc:'Advanced SQL, Python pandas, AI system design under pressure',dur:'1h',type:'k',video:'https://www.youtube.com/watch?v=H6OTMoXjNiY',vl:'Advanced SQL (TechTFQ)',explain:'AI roles with data components test SQL at senior level. Window functions, recursive CTEs, time-series queries. Practice weekly.',analogy:'You know SQL. This week you go from 7/10 to 9/10. The extra 2 points close the salary gap.'},
+        {day:'Tue',topic:'Python for data — pandas, numpy',desc:'Data manipulation every AI engineer needs',dur:'1h',type:'k',video:'https://www.youtube.com/watch?v=vmEHCJofslg',vl:'Pandas crash course',explain:'Pandas: Python equivalent of Excel/Alteryx for data manipulation. DataFrames, groupby, merge, pivot, apply.',analogy:'Alteryx tools → Pandas functions. SUMMARIZE = groupby. JOIN = merge. FORMULA = apply.'},
+        {day:'Wed',topic:'Mock: AI system design 30 mins',desc:'Design enterprise AI under time pressure',dur:'1h',type:'r',video:null,vl:null,explain:'Mock problem: "Healthcare company wants AI to summarise patient records for doctors without storing patient data in third-party systems." Design it.',analogy:'The test that makes or breaks a ₹25 LPA interview. You have done system design in BI. Apply that skill here.'},
+        {day:'Thu',topic:'Evaluate offers (if any)',desc:'Beyond base salary — ESOPs, variable, learning budget, growth',dur:'1h',type:'r',video:null,vl:null,explain:'Evaluate: base, variable, ESOPs, learning budget, team quality, role scope, growth trajectory. A ₹18 LPA role with strong growth beats a flat ₹22 LPA role.',analogy:'Evaluating a Tableau project: not just the fee but the client relationship, the reference, the learning.'},
+        {day:'Fri',topic:'Follow up aggressively',desc:'Every pending application and interview — follow up today',dur:'1h',type:'r',video:null,vl:null,explain:'"Following up with something specific I have done since we last spoke" — always welcome. One well-timed follow-up converts more than any other action.',analogy:'Following up on a Tableau proposal with a new insight. The follow-up adds value, not just chases.'},
+        {day:'Sat',topic:'Build day: any build you choose',desc:'Free build session — advance whichever build needs it most',dur:'5h',type:'b',video:null,vl:null,explain:'This Saturday is yours. Open the builds section, check what is most behind, and push it forward. Neural Architect is always priority — but if it is in good shape, use this for PreRoute or Workways.',analogy:'Sprint planning. Highest-impact item first.'},
+        {day:'Sun',topic:'Month 4 week 3 + all builds check',dur:'4h',desc:'Where are all three builds? What is left?',type:'r',video:null,vl:null,explain:'Review all three builds. What is live? What is documented? What would embarrass you in an interview? Fix those things first.',analogy:'QA before go-live. You are the product being shipped.'}
+      ]},
+      { theme:'Month 4 final push', days:[
+        {day:'Mon',topic:'AI signature story',desc:'A 5-minute compelling story of your AI journey',dur:'1h',type:'r',video:null,vl:null,explain:'Structure: where you started (BI analyst, 6 years), what you saw (AI transforming the industry), what you did (built three AI systems while learning), where you are now (ready to architect enterprise AI).',analogy:'Like your elevator pitch for a new Tableau engagement. Sounds natural because you have said it enough times.'},
+        {day:'Tue',topic:'Enterprise AI adoption patterns',desc:'How large Indian enterprises actually buy and deploy AI',dur:'1h',type:'c',video:'https://www.youtube.com/watch?v=sal78ACtGTc',vl:'Enterprise AI adoption',explain:'Most enterprise AI projects fail in PoC. Reasons: no clear business metric, no data strategy, AI team isolated from business. The architect who prevents this failure is worth ₹30+ LPA.',analogy:'A Tableau implementation that fails because no one defined what "good" looked like before building.'},
+        {day:'Wed',topic:'AI ROI measurement',desc:'How to quantify AI project value to a CFO',dur:'1h',type:'c',video:null,vl:null,explain:'Metrics: time saved per analyst × number of analysts × hourly cost. Query deflection rate. Accuracy improvement over baseline. These are what a CFO wants to see.',analogy:'Calculating ROI of a Tableau implementation. You have done this calculation before.'},
+        {day:'Thu',topic:'Apply to 5 more roles',desc:'Keep the application pace — consistency wins',dur:'1h',type:'b',video:null,vl:null,explain:'Never stop applying while also interviewing. The offer comes from one of the applications you almost did not send.',analogy:'Always be prospecting. The best time to apply is when you already have an interview — it reduces desperation and improves negotiation.'},
+        {day:'Fri',topic:'Month 4 reflection',desc:'Four months in. What is working? What to double down on?',dur:'1h',type:'r',video:null,vl:null,explain:'Write honestly: what is easier than expected, what is harder, what did Month 1-4 prepare you for, what gap remains.',analogy:'Four months in. The compound effect is unmistakable. Each new concept connects to five things you already know.'},
+        {day:'Sat',topic:'Major Neural Architect session',desc:'Most ambitious Neural Architect build session yet',dur:'5h',type:'b',video:null,vl:null,explain:'Full Saturday. Build the most impressive version of Neural Architect you can. The feature you have been putting off — build it today.',analogy:'The sprint where everything comes together. Trust the foundation.'},
+        {day:'Sun',topic:'Month 4 complete',desc:'Four months done. Two months to go. The finish line is visible.',dur:'4h',type:'r',video:null,vl:null,explain:'Morning: Month 4 retrospective (1h). Afternoon: whichever build needs the most attention (3h).',analogy:'21km of a marathon done. The remaining 21km is the same skill set applied to bigger problems.'}
+      ]}
+    ]
+  },
+  { id:5, label:'Market Ready', color:'#fd79a8',
+    goal:'Final interview sprint. Offer evaluation. Salary negotiation. Land a signed offer at target package.',
+    cert:'Optional: Tableau Certified Data Analyst',
+    weeks:[
+      { theme:'Final interview sprint', days:[
+        {day:'Mon',topic:'Interview pipeline audit',desc:'How many applications, responses, and rounds active?',dur:'1h',type:'r',video:null,vl:null,explain:'Build a tracker: company, role, date, response, stage, next step. Optimise volume first, then conversion rate. Most people who do not get jobs do not apply enough.',analogy:'A Tableau funnel analysis of your job search. You cannot optimise what you do not measure.'},
+        {day:'Tue',topic:'Technical deep prep: LLM questions',desc:'25 most common AI technical interview questions with answers',dur:'1h',type:'r',video:null,vl:null,explain:'"What is the difference between BERT and GPT?", "How does attention work?", "What is the context window?", "How do you reduce hallucination?", "What is RLHF?"',analogy:'Having Tableau LOD answers ready before an interview. Preparation is the only variable you fully control.'},
+        {day:'Wed',topic:'Case study mastery',desc:'3 case studies solved end-to-end under time pressure',dur:'1h',type:'r',video:null,vl:null,explain:'Three cases: 1) retail BI + AI for adhoc queries, 2) HR analytics with AI summarisation, 3) financial document Q&A. 20 minutes each. Frame before solving.',analogy:'The case study tests your thinking, not just your answer. Framing shows you are an architect.'},
+        {day:'Thu',topic:'Company-specific prep',desc:'Research AI strategy of your top 3 target companies',dur:'1h',type:'r',video:null,vl:null,explain:'For each: what AI products have they announced, what is their tech stack, how does your background map to their direction.',analogy:'Researching a client\'s business before a Tableau pitch. You tailor to their language.'},
+        {day:'Fri',topic:'References and recommendations',desc:'Line up 2 strong LinkedIn recommendations',dur:'1h',type:'r',video:null,vl:null,explain:'Ask: former manager, peer from a successful project. Brief them on the role type you are targeting.',analogy:'Social proof is the highest-trust signal in a job search. A recommendation from a respected person outweighs any certificate.'},
+        {day:'Sat',topic:'Full mock gauntlet + Neural Architect demo',desc:'4-hour mock interview · polish Neural Architect demo flow',dur:'5h',type:'r',video:null,vl:null,explain:'Morning (3h): full mock — technical, case, behavioural, negotiation. Record, watch, fix two things. Afternoon (2h): rehearse the Neural Architect demo until you can give it smoothly in 3 minutes.',analogy:'Dress rehearsal. The performance gets better every time you run it.'},
+        {day:'Sun',topic:'Rest + light review',desc:'One recovery Sunday. Light review of key concepts only.',dur:'4h',type:'r',video:null,vl:null,explain:'Sustainable performance over 5 months requires deliberate recovery. Your best interview will not come from an extra 5 hours of prep.',analogy:'The day before a major client presentation. You do not learn new things. You rest and trust your preparation.'}
+      ]},
+      { theme:'Offer and negotiation', days:[
+        {day:'Mon',topic:'Increase application volume',desc:'15 applications this week — double pace',dur:'1h',type:'b',video:null,vl:null,explain:'Apply to every role that is a 70%+ fit. Do not wait for perfect fit. The offer comes from one of the applications you almost did not send.',analogy:'Sending a dashboard to all stakeholders instead of just the ones who asked. Surprised by who engages.'},
+        {day:'Tue',topic:'Counter-offer strategy',desc:'How to push back on a lowball without losing the offer',dur:'1h',type:'r',video:null,vl:null,explain:'"Thank you for the offer — I am very excited about this role. Based on my research and the AI skills I bring, I was expecting ₹[X]. Is there flexibility?" Then be quiet.',analogy:'Silence is your most powerful negotiation tool. After you name your number — stop talking.'},
+        {day:'Wed',topic:'Multiple offers strategy',desc:'How to use competing offers to maximise package',dur:'1h',type:'r',video:null,vl:null,explain:'"I have a competing offer and need to give them an answer by Friday. Is there a way to accelerate on your side?" Never lie about the competing offer.',analogy:'Having two project bids. One raises the floor for the other. Honest leverage.'},
+        {day:'Thu',topic:'Joining date and transition',desc:'How to resign professionally and transition cleanly',dur:'1h',type:'r',video:null,vl:null,explain:'Standard notice: 1-2 months. Negotiate joining date before signing. Resign professionally — your current org is a reference and a network.',analogy:'Rolling off a project properly. A clean handover builds your reputation. A bad exit follows you.'},
+        {day:'Fri',topic:'First 90 days plan',desc:'How to start strong in your new AI role',dur:'1h',type:'r',video:null,vl:null,explain:'Week 1-2: listen. Week 3-4: one visible contribution. Month 2: own one feature. Month 3: present your first architecture recommendation.',analogy:'First month on a new Tableau engagement. Understand before advising. Contribute before leading.'},
+        {day:'Sat',topic:'Celebrate + document journey + builds',desc:'Write your LinkedIn origin story · final builds polish',dur:'5h',type:'b',video:null,vl:null,explain:'Morning (2h): write your LinkedIn post — "6 months ago I was a BI analyst who had heard of AI. Here is what I built." This post will get more engagement than anything you have posted. Afternoon (3h): final polish of all three builds.',analogy:'Closing a project with a retrospective. Except this time, the project was you.'},
+        {day:'Sun',topic:'Month 5 complete',desc:'You did it. Rest. Prepare for Month 6 — your first month at the new job.',dur:'4h',type:'r',video:null,vl:null,explain:'Month 5 done. You started as a BI analyst wondering if you could make the transition. You are ending it as an AI Solutions Architect with a signed offer. That is a real transformation.',analogy:'Marathon complete. 42km. You trained for it, showed up, and finished.'}
+      ]},
+      { theme:'Consolidation week', days:[
+        {day:'Mon',topic:'Review all gaps from Month 1-4',desc:'Anything fuzzy — close it now',dur:'1h',type:'r',video:null,vl:null,explain:'Every topic you skipped, every concept still fuzzy — address it now. Cleanup week before the real audience.',analogy:'Dashboard audit before go-live. Fix the small things before the stakeholders see it.'},
+        {day:'Tue',topic:'Portfolio final review',desc:'Every build polished, documented, and live',dur:'1h',type:'b',video:null,vl:null,explain:'Check: Neural Architect (live, documented, README, live demo works on mobile). PreRoute (live, case study written). Workways (live, documented). Portfolio site (all three linked, loads correctly).',analogy:'Final QA before client presentation.'},
+        {day:'Wed',topic:'Certificate check',desc:'All certs visible on LinkedIn with descriptions',dur:'1h',type:'r',video:null,vl:null,explain:'Three certs on LinkedIn: DeepLearning.AI, Google GenAI, cloud cert. Each has a description of what you can do with the knowledge.',analogy:'Updating your Tableau public profile before sharing with a new client.'},
+        {day:'Thu',topic:'Thank you notes and follow-ups',desc:'Follow up every application and interview from last 2 months',dur:'1h',type:'r',video:null,vl:null,explain:'"Following up on my application with something specific I have done since applying." One follow-up per pending application.',analogy:'Following up on a Tableau proposal that went quiet. One email converts more than silence.'},
+        {day:'Fri',topic:'Peer accountability check',desc:'Share progress with one trusted person',dur:'1h',type:'r',video:null,vl:null,explain:'Tell someone what you have done and what you will do next week. Public commitment increases follow-through by measurable amounts.',analogy:'A dashboard review meeting. Presenting to someone reveals gaps you cannot see alone.'},
+        {day:'Sat',topic:'Any build + interview prep',desc:'Whichever build needs it most · any scheduled interviews',dur:'5h',type:'b',video:null,vl:null,explain:'Saturday as usual. Build session priority: Neural Architect first, then whichever other build has the most open work.',analogy:'Sprint to the finish.'},
+        {day:'Sun',topic:'Week 3 reflection',desc:'What is the single most important thing next week?',dur:'4h',type:'r',video:null,vl:null,explain:'Identify the one action that moves you closest to an offer. Do that thing first tomorrow morning, not last.',analogy:'Highest-leverage item first. Same rule as Tableau performance optimisation.'}
+      ]},
+      { theme:'Final push', days:[
+        {day:'Mon',topic:'Maximum application volume',desc:'Apply to 15 roles this week',dur:'1h',type:'b',video:null,vl:null,explain:'Final push. Apply to every 70%+ fit role on your list. Do not overthink.',analogy:'Sending a dashboard to all stakeholders. Surprised by who engages.'},
+        {day:'Tue',topic:'Referral outreach: final round',desc:'5 more referral requests from your network',dur:'1h',type:'r',video:null,vl:null,explain:'"Hi [name], I am actively looking for BI Senior Analyst or AI solutions roles. If you know anyone at [company], an introduction would mean a lot."',analogy:'Referrals bypass the resume filter. A warm intro is worth 10 cold applications.'},
+        {day:'Wed',topic:'Follow up everything',desc:'Every pending application and interview — follow up today',dur:'1h',type:'r',video:null,vl:null,explain:'Every open thread, followed up with something specific.',analogy:'The final client follow-up before the engagement closes.'},
+        {day:'Thu',topic:'Final round preparation',desc:'Prep for hiring manager and CTO conversation',dur:'1h',type:'r',video:null,vl:null,explain:'Final rounds: 90-day plan for this company, vision for the role, your questions for them.',analogy:'The executive presentation. Not the technical review — the decision-maker round.'},
+        {day:'Fri',topic:'Pre-interview rest',desc:'Stop preparing. Trust 5 months of work.',dur:'1h',type:'r',video:null,vl:null,explain:'Read your case study notes once. Sleep well. You have prepared for 5 months. The preparation is complete.',analogy:'Night before a major client demo. You have rehearsed. Trust it.'},
+        {day:'Sat',topic:'Final Neural Architect session',desc:'Last major feature or final polish',dur:'5h',type:'b',video:null,vl:null,explain:'This is the last major build day. Make Neural Architect interview-perfect. Every interaction should be smooth. Every page should load.',analogy:'Final QA before launch. You are the product.'},
+        {day:'Sun',topic:'Month 5 complete. You are ready.',desc:'Rest. The journey continues at a different pace.',dur:'4h',type:'r',video:null,vl:null,explain:'Month 5 done. Whether the offer came this month or it comes in Month 6 — the transformation is real. You built three AI systems. Three certificates. Rebuilt your professional identity. That does not expire.',analogy:'The work you did here is permanent. Whether the offer comes today or next month, you are a different professional.'}
+      ]}
+    ]
+  },
+  { id:6, label:'First 90 Days', color:'#00b894',
+    goal:'You got the job. Start strong. The first 90 days determine your trajectory for the next 3 years.',
+    cert:'Internal AI certification or advanced Anthropic cert',
+    weeks:[
+      { theme:'Days 1-30: listen and understand', days:[
+        {day:'Mon',topic:'First week at the new job',desc:'What to do, what not to do, how to listen',dur:'1h',type:'r',video:null,vl:null,explain:'Week 1: learn the tech stack, team structure, current AI projects, business context. Do not propose changes. Do not suggest improvements. Understand first.',analogy:'First month on a new Tableau engagement. Understand current state before advising on future state.'},
+        {day:'Tue',topic:'Map the AI landscape',desc:'What AI is already in production? What is planned? What failed?',dur:'1h',type:'r',video:null,vl:null,explain:'Find out: what AI tools are used, what LLMs are approved by IT security, data governance policy on AI, who the key stakeholders are.',analogy:'Auditing an existing Tableau environment before taking it over.'},
+        {day:'Wed',topic:'Build your stakeholder map',desc:'Who decides what, who influences whom',dur:'1h',type:'r',video:null,vl:null,explain:'Map: who signs off on AI projects, who has the technical veto, who is the business sponsor, who is sceptical. Effectiveness = 50% technical + 50% political.',analogy:'Mapping stakeholders before a Tableau Server rollout. Identical skill.'},
+        {day:'Thu',topic:'Identify your first quick win',desc:'One small AI improvement you can ship in 30 days',dur:'1h',type:'r',video:null,vl:null,explain:'Find the smallest thing with visible business impact. Automate one manual report with AI. Make one analyst\'s workflow 2x faster.',analogy:'Adding one calculated field that stakeholders immediately love. Quick wins build trust for bigger things.'},
+        {day:'Fri',topic:'Connect your BI expertise to AI',desc:'Find where your 6 years give you an unfair advantage',dur:'1h',type:'r',video:null,vl:null,explain:'Your advantage over other AI people: domain depth. Find 3 places where your BI knowledge makes you the expert in a room full of ML engineers who do not know the business.',analogy:'Being the only person in a data science team who has actually used Tableau with real business users.'},
+        {day:'Sat',topic:'Continue learning — AI moves fast',desc:'Set up your weekly learning habit that survives the new job',dur:'5h',type:'c',video:null,vl:null,explain:'Block 2 hours every Saturday. Subscribe to: The Batch (Andrew Ng), Latent Space podcast, TLDR AI. The field moves fast — a learning habit is a competitive advantage.',analogy:'Maintaining Tableau skills after a major implementation. The tool keeps improving. Keep up.'},
+        {day:'Sun',topic:'What did you learn this week?',desc:'One insight written down. Compounds over 52 weeks.',dur:'4h',type:'r',video:null,vl:null,explain:'Writing one insight per week forces consolidation rather than just accumulating experience. People who reflect grow fastest.',analogy:'A weekly project retrospective. The teams that do them improve faster.'}
+      ]},
+      { theme:'Days 31-90: contribute, own, lead', days:[
+        {day:'Mon',topic:'Ship your first quick win',desc:'The thing you identified in Week 1 — build and deploy it',dur:'1h',type:'b',video:null,vl:null,explain:'Build it. Deploy it. Document it. Present it. One visible contribution in your first 30 days changes how your team perceives you.',analogy:'Delivering your first Tableau dashboard to a new client in 2 weeks instead of 6.'},
+        {day:'Tue',topic:'Write your big project proposal',desc:'One substantial AI project that could have real business impact',dur:'1h',type:'b',video:null,vl:null,explain:'Problem, solution, AI architecture, expected impact, resources needed, timeline, risks. One page. Present in your next 1:1.',analogy:'A BI project proposal — same template, AI architecture section added.'},
+        {day:'Wed',topic:'Lead your first AI project',desc:'Own the proposal. Drive from design to delivery.',dur:'1h',type:'b',video:null,vl:null,explain:'You are the lead. Break it into tasks, assign owners, set milestones, report progress. The difference between engineer and architect is ownership.',analogy:'Leading a Tableau implementation as senior consultant vs analyst. Technical skill same — ownership new.'},
+        {day:'Thu',topic:'Present to leadership',desc:'First AI initiative presentation to someone senior',dur:'1h',type:'r',video:null,vl:null,explain:'Lead with business impact. Architecture is appendix. "We are building X. It will save Y hours/week. Here are 3 risks and mitigations."',analogy:'Presenting a Tableau strategy to a CTO. Same skill. AI framing is new.'},
+        {day:'Fri',topic:'Mentor someone on AI',desc:'Find one curious person in your team to share with weekly',dur:'1h',type:'r',video:null,vl:null,explain:'Teaching is the deepest form of learning. Builds reputation, network, and understanding simultaneously.',analogy:'Being the Tableau champion who helped others. It multiplied your impact and visibility.'},
+        {day:'Sat',topic:'Keep building + learning',desc:'Saturday learning habit continues. Two hours. Every week.',dur:'5h',type:'c',video:null,vl:null,explain:'The sprint is over. The habit stays. Two hours Saturday learning. One build per month. One LinkedIn post per week.',analogy:'Maintaining Tableau skills after the implementation. The habit continues.'},
+        {day:'Sun',topic:'Programme complete. Journey continues.',desc:'168 days. ~558 hours. One transformation.',dur:'4h',type:'r',video:null,vl:null,explain:'This is the end of the 6-month programme. Not the end of the journey. The habits you built — daily learning, intentional building, consistent application — those are yours to keep.',analogy:'Finishing a marathon and signing up for an ultramarathon. The first proves you can. The second is because you want to.'}
+      ]},
+      { theme:'Sustaining momentum', days:[
+        {day:'Mon',topic:'Your new learning rhythm',desc:'2 hours Saturday · one concept/week · one build/month · one post/week',dur:'1h',type:'r',video:null,vl:null,explain:'The sprint is over. The habit stays. Small consistent actions compound into a reputation, a network, and a career.',analogy:'Maintaining Tableau skills after the implementation ends.'},
+        {day:'Tue',topic:'Build your personal AI brand',desc:'LinkedIn content · speaking at meetups · writing articles',dur:'1h',type:'r',video:null,vl:null,explain:'Post weekly. Speak at one Mumbai AI meetup in the next 90 days. Write one Medium article about a problem you solved.',analogy:'Becoming a known voice in the Tableau community. Consistent small actions over a long time.'},
+        {day:'Wed',topic:'Stay current',desc:'How to follow AI developments without drowning in noise',dur:'1h',type:'c',video:null,vl:null,explain:'Follow: The Batch, Latent Space podcast, Simon Willison\'s blog, TLDR AI. One paper abstract per week.',analogy:'Monitoring Tableau release notes. Stay current without reading every blog post.'},
+        {day:'Thu',topic:'Mentor and teach',desc:'Make teaching a regular part of your work identity',dur:'1h',type:'r',video:null,vl:null,explain:'Monthly AI workshop at your company. Mentor one junior person. Write internal documentation others reference.',analogy:'The Tableau champion who runs training sessions for new hires. That compounds into leadership influence.'},
+        {day:'Fri',topic:'Set your 12-month goals',desc:'Where do you want to be in 12 months?',dur:'1h',type:'r',video:null,vl:null,explain:'Write specifically: what role, company type, package, skills, projects. Then reverse-engineer to what you need to do next month.',analogy:'Setting KPIs for a Tableau project. Vague goals produce vague results.'},
+        {day:'Sat',topic:'Final celebration',desc:'You completed a 6-month AI transformation programme while working full-time.',dur:'5h',type:'r',video:null,vl:null,explain:'Most people who start something like this do not finish. You did. That perseverance tells you and everyone else something important about who you are.',analogy:'The work is done. Celebrate it. Then come back in 12 months and see how far you have come from here.'},
+        {day:'Sun',topic:'Programme complete.',desc:'168 days. ~558 hours. One transformation.',dur:'4h',type:'r',video:null,vl:null,explain:'This is the end of the 6-month programme. It is not the end of the journey.',analogy:'Finishing a marathon and signing up for the next one.'}
+      ]},
+      { theme:'New chapter', days:[
+        {day:'Mon',topic:'You are an AI Solutions Architect now',desc:'Act like it. Own it. Keep going.',dur:'1h',type:'r',video:null,vl:null,explain:'The title on your LinkedIn is changing. The way you introduce yourself is changing. Own the identity — you earned it.',analogy:'The first time you introduced yourself as a BI analyst after getting the role. Same moment, different domain.'},
+        {day:'Tue',topic:'What is next?',desc:'Set year 2 goals',dur:'1h',type:'r',video:null,vl:null,explain:'Year 2: what is the next level? AI Lead? Principal Architect? CTO track? Set the direction now.',analogy:'Setting the next Tableau milestone after getting your first certification.'},
+        {day:'Wed',topic:'Give back',desc:'Help someone else start their AI journey',dur:'1h',type:'r',video:null,vl:null,explain:'Share this hub with someone starting their journey. Be the person who helps the next Prithvi get started.',analogy:'Paying it forward. The Tableau community you benefited from — you are now part of building it for AI.'},
+        {day:'Thu',topic:'Keep learning',desc:'The only constant in AI is change',dur:'1h',type:'c',video:null,vl:null,explain:'The field will be different in 12 months. The people who keep up are the ones who stay senior. You built the learning habit — keep it.',analogy:'Tableau keeps releasing new features. The practitioners who keep up are the ones who stay relevant.'},
+        {day:'Fri',topic:'Final reflection',desc:'Write your story. You will want to read it in 2 years.',dur:'1h',type:'r',video:null,vl:null,explain:'Write what it was like to start, what made it hard, what made it worth it, and what you would tell yourself on Day 1.',analogy:'A project retrospective written for yourself. The most honest kind.'},
+        {day:'Sat',topic:'Build something new',desc:'What is your next build? Start it today.',dur:'5h',type:'b',video:null,vl:null,explain:'The programme is over. The building never stops. What is the next thing you want to make?',analogy:'After every major Tableau implementation, there is always the next one.'},
+        {day:'Sun',topic:'Programme complete. You made it.',desc:'This is the end. The journey continues.',dur:'4h',type:'r',video:null,vl:null,explain:'Six months. 168 days. ~558 hours. You went from BI analyst to AI Solutions Architect. That is a real transformation. Now go do it again — at a higher level.',analogy:'The finish line is also the starting line.'}
+      ]}
+    ]
+  }
+];
+
+const BI_CATEGORIES = [
+  {id:'sql',icon:'🗄️',name:'SQL',sub:'Window functions, CTEs, JOINs',count:'17 Q&A'},
+  {id:'tableau',icon:'📊',name:'Tableau',sub:'LODs, table calcs, performance',count:'15 Q&A'},
+  {id:'alteryx',icon:'🔄',name:'Alteryx',sub:'Workflows, macros, optimisation',count:'7 Q&A'},
+  {id:'scenario',icon:'💼',name:'Stakeholder scenarios',sub:'Situational and behavioural',count:'10 Q&A'},
+  {id:'analytical',icon:'🧩',name:'Analytical thinking',sub:'Case studies, problem framing',count:'8 Q&A'},
+  {id:'career',icon:'🚀',name:'Career transition Q&A',sub:'"Why AI?" and hybrid role questions',count:'7 Q&A'}
+];
+
+const BI_QA = {
+  sql:[
+    {q:'What is the difference between RANK(), DENSE_RANK(), and ROW_NUMBER()?',diff:'m',a:'RANK gives same rank to ties but skips numbers after (1,1,3). DENSE_RANK gives same rank without skipping (1,1,2). ROW_NUMBER always gives unique numbers even to ties.',tip:'Say the example with numbers: "Sales of ₹100, ₹100, ₹80 — RANK gives 1,1,3. DENSE_RANK gives 1,1,2. ROW_NUMBER gives 1,2,3." Numbers show you have used these, not just memorised definitions.'},
+    {q:'Write a query to find the 2nd highest salary per department.',diff:'m',code:`SELECT department, salary
+FROM (
+  SELECT department, salary,
+         DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS rnk
+  FROM employees
+) t WHERE rnk = 2;`,a:'Use DENSE_RANK with PARTITION BY department. Filter where rank = 2. The window function approach is preferred over a correlated subquery in modern SQL.',tip:'Always offer the window function version — it signals you write modern SQL. Senior roles expect you to know both and know when each is appropriate.'},
+    {q:'What is a CTE and when would you use it over a subquery?',diff:'e',a:'A CTE (WITH clause) is a named temporary result set. Use a CTE when: you reference the same subquery more than once, you want readability, or you are building recursive queries.',tip:'Analogy: a CTE is like a named calculated field in Tableau — define once, reuse everywhere. That connection resonates with BI interviewers.'},
+    {q:'Explain the difference between WHERE and HAVING.',diff:'e',code:`-- Wrong: WHERE cannot filter on aggregates
+SELECT region, SUM(sales) FROM orders
+WHERE SUM(sales) > 10000 GROUP BY region;
+
+-- Correct: HAVING filters after aggregation
+SELECT region, SUM(sales) FROM orders
+GROUP BY region HAVING SUM(sales) > 10000;`,a:'WHERE filters rows BEFORE aggregation. HAVING filters AFTER. You cannot use aggregate functions in WHERE — use HAVING for that.',tip:'The most common SQL interview trap. Know the execution order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.'},
+    {q:'How would you find duplicate records in a table?',diff:'e',code:`SELECT email, COUNT(*) AS occurrences
+FROM customers
+GROUP BY email
+HAVING COUNT(*) > 1
+ORDER BY occurrences DESC;`,a:'Group by the columns that should be unique, count the rows, filter for counts > 1 using HAVING.',tip:'Follow-up: "How do you delete duplicates keeping only one?" Answer: ROW_NUMBER() to tag duplicates, delete where row_number > 1.'},
+    {q:'Write a query to calculate Month-over-Month revenue change.',diff:'h',code:`WITH monthly_rev AS (
+  SELECT DATE_TRUNC('month', order_date) AS month,
+         SUM(revenue) AS total_rev
+  FROM orders GROUP BY 1
+)
+SELECT month, total_rev,
+       LAG(total_rev) OVER (ORDER BY month) AS prev_month,
+       ROUND((total_rev - LAG(total_rev) OVER (ORDER BY month))
+             / NULLIF(LAG(total_rev) OVER (ORDER BY month), 0) * 100, 2) AS mom_pct
+FROM monthly_rev ORDER BY month;`,a:'Use LAG() to bring previous month revenue into current row. Divide the difference. Use NULLIF to avoid division by zero.',tip:'Mentioning NULLIF shows you think about edge cases. Mentioning you have built this in Tableau using table calculations shows domain depth.'},
+    {q:'What is a self join? Give a real use case.',diff:'m',code:`-- Employees and their managers (same table)
+SELECT e.name AS employee, m.name AS manager
+FROM employees e
+LEFT JOIN employees m ON e.manager_id = m.employee_id;`,a:'A self join joins a table to itself. Classic use case: employee table where manager_id references employee_id in the same table. Also used for hierarchy traversal.',tip:'Real use case: "I used a self join to find customers who had two consecutive orders in the same category — to identify repeat buyers."'},
+    {q:'How do you handle NULL values in SQL?',diff:'e',a:'Use IS NULL / IS NOT NULL (not = NULL). COALESCE returns the first non-null value. NULLIF returns NULL if two values are equal. NULLs propagate in arithmetic — NULL + 5 = NULL. Aggregates ignore NULLs by default.',tip:'"What does COUNT(*) vs COUNT(column) return differently?" COUNT(*) counts all rows including NULLs. COUNT(column) counts only non-null values. That distinction shows depth.'},
+    {q:'Write a query to get top 3 products by sales in each category.',diff:'h',code:`SELECT category, product, total_sales
+FROM (
+  SELECT category, product,
+         SUM(sales) AS total_sales,
+         RANK() OVER (PARTITION BY category ORDER BY SUM(sales) DESC) AS rnk
+  FROM sales_data
+  GROUP BY category, product
+) ranked WHERE rnk <= 3
+ORDER BY category, total_sales DESC;`,a:'RANK() with PARTITION BY category, ORDER BY total_sales DESC. Filter where rank <= 3. Use DENSE_RANK if you want exactly 3 even with ties.',tip:'"This is the SQL equivalent of a Tableau Top N filter with a FIXED LOD — something I build regularly. Doing it in SQL shows I understand what the tool does under the hood."'},
+    {q:'How do you optimise a slow SQL query?',diff:'h',a:'1) Use EXPLAIN to see query plan. 2) Filter early — push WHERE before JOINs. 3) Avoid SELECT *. 4) Replace subqueries with CTEs where possible. 5) Add indexes on frequently filtered/joined columns. 6) Avoid functions on indexed columns in WHERE.',tip:'"When a Tableau dashboard was slow, I diagnosed whether the bottleneck was the data source query or rendering. For query-level issues, I rewrote the underlying SQL — reducing query time from 60 to 8 seconds on a 50M row table."'},
+    {q:'Explain window functions. Give 3 examples.',diff:'m',code:`-- Running total
+SUM(revenue) OVER (PARTITION BY region ORDER BY date)
+-- Rank within group
+RANK() OVER (PARTITION BY category ORDER BY sales DESC)
+-- Previous row comparison
+LAG(daily_sales, 1) OVER (ORDER BY date)`,a:'A window function performs a calculation across rows related to the current row without collapsing them. Unlike GROUP BY, original rows are preserved.',tip:'"Window functions are what Tableau table calculations do under the hood. Understanding them helped me debug complex table calculation behaviour."'},
+    {q:'UNION vs UNION ALL?',diff:'e',a:'UNION removes duplicate rows (slower — adds a DISTINCT step). UNION ALL keeps all rows including duplicates (faster). Use UNION ALL unless you specifically need deduplication.',tip:'"UNION can be a hidden performance killer on large datasets. I always default to UNION ALL and add deduplication explicitly if needed — makes intent clear and is usually faster."'},
+    {q:'How do you calculate a rolling 7-day average in SQL?',diff:'h',code:`SELECT date, daily_sales,
+       AVG(daily_sales) OVER (
+         ORDER BY date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+       ) AS rolling_7d_avg
+FROM daily_sales_table;`,a:'AVG() as a window function with ROWS BETWEEN 6 PRECEDING AND CURRENT ROW. Includes current day and 6 previous days.',tip:'"I built this metric for a retail client to smooth day-of-week effects. In SQL it is one window function. In Tableau it is a table calculation — I can do it both ways."'},
+    {q:'Find users who logged in 3 consecutive days.',diff:'h',code:`WITH dated AS (
+  SELECT user_id, login_date,
+    login_date - ROW_NUMBER() OVER (
+      PARTITION BY user_id ORDER BY login_date
+    ) * INTERVAL '1 day' AS grp
+  FROM logins GROUP BY user_id, login_date
+)
+SELECT user_id, MIN(login_date), MAX(login_date), COUNT(*) AS days
+FROM dated
+GROUP BY user_id, grp
+HAVING COUNT(*) >= 3;`,a:'Subtract a sequential row number from a date. Consecutive dates produce the same group value. GROUP BY that value and filter for count >= 3.',tip:'Solving this correctly puts you in the top 20% of SQL candidates. Practice this pattern — it applies to consecutive purchases, logins, stock price changes.'},
+    {q:'Explain GROUP BY ROLLUP.',diff:'h',code:`SELECT region, category, SUM(sales)
+FROM sales
+GROUP BY ROLLUP(region, category);
+-- Returns: region+category rows, region subtotals, grand total`,a:'ROLLUP generates hierarchical subtotals from left to right. CUBE generates subtotals for all combinations. Both add NULL rows for subtotals.',tip:'"I use ROLLUP when building sales hierarchies for BI reporting — it mirrors how Tableau row/column grand totals work. Knowing this helps me push aggregations to the database instead of using Tableau computed fields."'},
+    {q:'What are indexes and when should you use them?',diff:'m',a:'An index speeds up lookups at the cost of storage and write performance. Use on: columns in WHERE clauses, JOIN keys, ORDER BY columns. Avoid on: low cardinality columns (gender), frequently written tables.',tip:'"I recommended indexes when Tableau queries were timing out — specifically on date columns and foreign keys in large fact tables. Dashboard load time dropped from 45 seconds to 4 seconds."'},
+    {q:'Explain the SQL execution order.',diff:'m',a:'FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT. Understanding this explains why you cannot reference a SELECT alias inside WHERE.',tip:'Most people know WHERE comes before HAVING. Fewer know SELECT comes after GROUP BY, which is why aliased columns in GROUP BY fail in some databases.'}
+  ],
+  tableau:[
+    {q:'What is the difference between FIXED, INCLUDE, and EXCLUDE LOD expressions?',diff:'m',a:'FIXED computes at specified dimension level, ignoring view filters (except context filters). INCLUDE adds dimensions to the view level — useful for per-row metrics then aggregating. EXCLUDE removes dimensions from the view level.',tip:'"To show each customer\'s order count alongside total orders: {FIXED [Customer]: COUNT([Order ID])}. This gives customer-level count regardless of what else is on the view."'},
+    {q:'When would you use a context filter in Tableau?',diff:'m',a:'A context filter runs before other filters, creating a data subset all other filters apply to. Use when: Top N filters need to work within a subset, a FIXED LOD should respect a filter, or for performance optimisation on large extracts.',tip:'"Without a context filter, a Top 10 Products filter inside a Region filter gives wrong results — top 10 globally, not within the region. Adding region as a context filter fixes this."'},
+    {q:'Explain table calculations. How does compute-using work?',diff:'h',a:'Table calculations compute on the data in the view after fetching — not at the database level. They depend on what dimensions are in the view. Compute Using → Specific Dimensions lets you control exactly which dimensions the calculation runs across.',tip:'"The most common table calculation bug is the wrong compute-using setting. If RUNNING_SUM gives wrong results, check whether the addressing dimension is correctly set. I always switch to Specific Dimensions for production workbooks."'},
+    {q:'How do you optimise a slow Tableau dashboard?',diff:'h',a:'1) Performance Recorder to identify bottlenecks. 2) Extracts instead of live connections for large static data. 3) Data source filters (not view filters). 4) Reduce marks. 5) Avoid complex LODs on every row. 6) Materialise complex calculations upstream.',tip:'"Optimised a dashboard from 45-second load to 8 seconds: switched to extract, added data source date filter, replaced 3 FIXED LODs with pre-calculated fields, reduced from 50K to 8K marks."'},
+    {q:'What is data blending and when should you avoid it?',diff:'m',a:'Blending joins data from multiple sources at aggregate level — not a true JOIN. Slow, works as LEFT JOIN model, performance degrades with many rows. Avoid in production whenever possible.',tip:'"I avoid blending and prefer joining at the data source level or using Tableau relationships. Blending is a workaround, not a solution. If I am using it in production, there is usually a data engineering problem to solve upstream."'},
+    {q:'Joins vs relationships vs blending — differences?',diff:'h',a:'Joins (legacy): combine before aggregation — can cause row duplication with multiple fact tables. Relationships (modern, since 2020.2): Tableau handles the join at query time based on what fields are in the view — avoids fan-out. Blending: cross-source aggregate-level, slowest.',tip:'"Tableau introduced relationships in 2020.2 to solve the fan-out problem. I migrated 3 production workbooks from joins to relationships and fixed count inflation issues that had been wrong for months."'},
+    {q:'How do you build a dynamic Top N filter?',diff:'m',a:'1) Create an integer parameter (default 10). 2) Create calculated field: RANK(SUM([Sales])) <= [Top N Parameter]. 3) Use as filter set to True. Users adjust the parameter to change N dynamically.',tip:'"I combine this with a context filter on region so users see Top 10 within any selected region. Without the context filter, rank is computed globally — a mistake in many junior dashboards."'},
+    {q:'What is a set action? Give a use case.',diff:'m',a:'Set actions update a Tableau set based on user selection. When a user clicks a mark, set membership changes, driving other calculations or filters that reference the set.',tip:'"I built a market basket analysis where clicking a product updates a set. A calculated field shows purchase rate of other items when selected items are in the basket. Set actions made this interactive without custom SQL."'},
+    {q:'How do you show a YoY comparison in Tableau?',diff:'m',a:'Options: 1) Calculated field using DATETRUNC + DATEDIFF. 2) Table calculation using LOOKUP(-52) for weekly. 3) LOD expression FIXED on prior year. 4) Quick Table Calculation for growth rates.',tip:'"For a retail client I built a YoY view where prior year auto-updates based on current year selection using LOOKUP and DATEPART. Dual-axis chart — current year bars, prior year line, YoY% label."'},
+    {q:'How do you handle large datasets in Tableau extracts?',diff:'h',a:'1) Aggregate before importing (daily grain vs row-level). 2) Date range extract filters. 3) Extract optimisation: hide unused fields. 4) Partition large extracts. 5) Hyper format (modern Tableau) is significantly faster than TDE.',tip:'"Managed a 200M row extract by pre-aggregating to daily grain in the SQL query, reducing to 400K rows. Dashboard load: from timeout to 3 seconds. The insight was identical — the grain matched the reporting requirement."'},
+    {q:'What is a parameter vs a filter?',diff:'e',a:'A filter restricts data from the database — affects the query. A parameter is a user-controlled variable passed into calculations, reference lines, bins, or titles — does not directly filter unless used in a calculation that drives a filter.',tip:'"Parameters are more flexible: they drive calculated fields, adjust bin sizes, set reference lines, switch measures dynamically, control Top N. I always ask: does this control need to be a filter or parameter? The answer changes the architecture."'},
+    {q:'How do you build a dynamic axis label that changes by selected measure?',diff:'m',a:'Create a parameter with measure names as string values. Create a calculated field using IF/CASE to return the correct measure. Use parameter display value in axis title.',tip:'"One of my most-used patterns for executive dashboards — a dropdown where users select Revenue, Units, or Margin, and the entire view switches including axis label, colour palette, and reference line value. One parameter, three calculated fields."'},
+    {q:'How do you publish to Tableau Server and manage permissions?',diff:'m',a:'Publish from Desktop: Server > Publish Workbook. Set permissions at project level (inheritable) or workbook level. Roles: Viewer, Explorer, Creator. Site Admin manages licensing and project structure.',tip:'"I managed Tableau Server for a 200-user deployment using Active Directory groups to manage roles at scale — avoiding individual user permission management which becomes a maintenance nightmare."'},
+    {q:'Tableau Prep vs Alteryx — when do you use each?',diff:'m',a:'Tableau Prep: simpler transformations that stay within the Tableau ecosystem. Alteryx: complex transformations (predictive, spatial, many joined sources) or when output goes to multiple downstream systems.',tip:'"Right tool depends on complexity and destination. I use Tableau Prep for simple transformations and Alteryx when the workflow is complex or feeds multiple systems."'},
+    {q:'What is a LOD expression and when was it introduced?',diff:'e',a:'Introduced in Tableau 9.0. Allow computing aggregations at a specific grain independent of the view. Three types: FIXED (ignore view dimensions), INCLUDE (add a dimension), EXCLUDE (remove a dimension).',tip:'"Before LOD expressions, you needed data blending or complex table calculations. LODs made this declarative and readable. If I am using a table calculation to solve a grain problem, I first ask whether an LOD would be cleaner."'},
+    {q:'What is a scaffold / date spine in Tableau?',diff:'h',a:'A scaffold adds placeholder data to fill gaps in a date range. When sales data has no records on some days, a date spine ensures every date appears with NULL or 0 for missing days.',tip:'"Built a scaffold for a client with sparse daily sales data. Without it, the time axis skipped non-trading days, making the trend line look wrong. Created a date spine in the data source and left-joined to sales data."'}
+  ],
+  alteryx:[
+    {q:'What is Alteryx and how does it fit into a BI stack?',diff:'e',a:'Alteryx is a self-service analytics and data preparation platform. In a BI stack it sits between raw data sources and the visualisation layer (Tableau). It handles ETL, blending, advanced analytics, and workflow automation without writing SQL or Python.',tip:'"I use Alteryx for complex transformations difficult in SQL or Tableau Prep: multi-step quality checks, spatial joins, predictive models, and scheduled workflows feeding multiple downstream dashboards."'},
+    {q:'Join tool vs Union tool in Alteryx?',diff:'e',a:'Join combines records horizontally from two streams based on a key (like SQL JOIN). Union combines records vertically — stacking two streams with matching fields (like SQL UNION ALL).',tip:'"Union = more rows. Join = more columns. Union is what I use when combining the same report from multiple regions. Join is what I use when enriching a transaction table with a lookup."'},
+    {q:'What are macros in Alteryx and when would you build one?',diff:'h',a:'Macros are reusable Alteryx workflows packaged as a single tool. Types: Standard (fixed logic), Batch (runs once per row of input), Iterative (loops until condition met). Build when the same logic is needed across multiple workflows.',tip:'"I built a batch macro for a client that ran data quality checks across 47 regional files — same logic, different inputs. Without the macro: 47 workflows to maintain. With it: one."'},
+    {q:'How do you schedule and automate Alteryx workflows?',diff:'m',a:'Alteryx Server (enterprise) or Alteryx Scheduler (desktop). Workflows published to the gallery and scheduled to run at defined intervals. Output can go to databases, files, or trigger Tableau extract refreshes.',tip:'"Automated a weekly reporting workflow that previously took 4 hours of manual effort. Now runs every Monday at 6am, outputs to SQL Server, triggers a Tableau Server extract refresh — reports ready when the team arrives."'},
+    {q:'What is the Multi-Row Formula tool used for?',diff:'m',a:'The Multi-Row Formula tool accesses values from previous or subsequent rows in the current row\'s calculation. Used for: running totals, row-over-row change, moving averages, and flagging sequences.',tip:'"Multi-Row Formula is the Alteryx equivalent of SQL LAG/LEAD or Tableau table calculations. I use it for MoM change and flagging outliers relative to neighbours in a time series."'},
+    {q:'How do you handle data quality issues in an Alteryx workflow?',diff:'m',a:'Build quality checks first: Field Summary for null counts, Data Cleansing for standardisation, Filter to separate clean from dirty records, error report generated. Route bad records to a separate output for review, not silent deletion.',tip:'"My standard pattern: every workflow has a \'Good\' branch and a \'Rejected\' branch. Rejected records go to an Excel file with an error reason column. Makes data quality visible and auditable."'},
+    {q:'Summarize tool vs Cross Tab tool?',diff:'m',a:'Summarize aggregates data vertically — reduces rows by grouping and applying aggregates (SUM, COUNT). Cross Tab pivots data — turns unique values in a column into new column headers (like a pivot table).',tip:'"Cross Tab = stakeholder says \'I want months across the top\'. Summarize = \'I want one row per customer\'. Summarize = fewer rows. Cross Tab = more columns."'}
+  ],
+  scenario:[
+    {q:'A business stakeholder says your dashboard numbers do not match their Excel. How do you handle it?',diff:'m',a:'Stay calm. Do not dismiss — their Excel might be right. Ask them to show the specific number and calculation. Trace the data from source through your pipeline. Identify the discrepancy (different filter, aggregation, data source). Fix, document, and present the finding — including if they were wrong.',tip:'"The worst thing is dismissing the concern without investigating. Even if the dashboard is correct, understanding why they trust their number is how you build trust. Sometimes they find a real bug."'},
+    {q:'You are asked to build a dashboard in 3 days that would normally take 2 weeks. What do you do?',diff:'m',a:'Scope down to MVP: 3 most critical metrics, no nice-to-haves, existing data sources, skip custom design. Communicate clearly what is and is not included. Deliver the MVP and succeed. Do not promise 2 weeks of work in 3 days and fail.',tip:'"The answer they want: scope negotiation + transparent communication + delivery of reduced scope. \'I will work nights and do everything\' signals poor judgment about what is achievable."'},
+    {q:'How do you communicate a data finding that contradicts what leadership believes?',diff:'h',a:'Present the data first. Explain the methodology. Give the implication. Frame it as: "The data is showing something interesting — I want to make sure I understand it before presenting." Walk through it together.',tip:'"I delivered findings contradicting 5-year assumptions about our top customer segment. The key: make the leader feel like a co-discoverer, not like they are being corrected. \'I thought the same thing until I sliced it by region.\'"'},
+    {q:'How do you manage a stakeholder who keeps adding requirements mid-project?',diff:'m',a:'Acknowledge each request. Assess impact: "That would add 3 days and push delivery to [date] — is that acceptable, or add it to Version 2?" Document every accepted scope change in writing.',tip:'"Scope creep kills BI projects. My approach: a shared doc with requirements, changes logged with dates and who requested them. When scope expands, I confirm the new delivery date in writing."'},
+    {q:'A dashboard you built has a data error unnoticed for 3 months. How do you handle it?',diff:'h',a:'Tell your manager immediately. Assess impact: which decisions were made on the wrong number? Fix the error. Communicate proactively to stakeholders with correction and explanation. Implement a quality check to prevent recurrence.',tip:'"The biggest career mistake: hiding it. Errors happen — how you handle them defines your reputation. Transparent, fast, with a fix and a prevention plan — that builds long-term trust."'},
+    {q:'How do you prioritise when you have 5 requests from 4 stakeholders?',diff:'m',a:'Triage by: business impact, urgency (hard deadline vs preference), effort, seniority when equal. Communicate your prioritisation — tell each stakeholder their timeline.',tip:'"I maintain a simple tracker: request, requester, deadline, effort, impact score (1-5). I review with my manager weekly. This makes prioritisation a conversation, not a unilateral decision."'},
+    {q:'Tell me about a time you used data to change a business decision.',diff:'m',a:'Structure as STAR: Situation (decision being made), Task (data you analysed), Action (how you analysed and presented it), Result (how decision changed and the business outcome).',tip:'"Prepare this story before any interview. The result must include a business outcome with a number: \'The campaign budget was reallocated to the top 3 cities, resulting in a 22% higher conversion rate.\'"'},
+    {q:'How do you explain a complex data concept to a non-technical executive?',diff:'m',a:'Lead with the business question it answers. Use an analogy from their world. Show the conclusion first, then the method if they ask.',tip:'"Executives want to know what to do with the insight, not understand your methodology. I spend 80% of prep time on the business story. The technical work has to be right — the communication work is what gets decisions made."'},
+    {q:'What is the most complex Tableau dashboard you built? Walk me through it.',diff:'h',a:'Prepare: the business problem, data complexity (multiple sources, large volume), analytical complexity (LODs, table calcs, set actions), UX decisions made, and the business outcome.',tip:'"Mentioning specific Tableau features signals hands-on experience. Mentioning the business outcome — \'the sales team reduced weekly reporting from 4 hours to 30 minutes\' — signals business impact. Both together close the interview."'},
+    {q:'How would you build a self-service analytics capability for a 100-person business team?',diff:'h',a:'Phased: 1) Audit current reporting. 2) Identify 5 high-impact self-service use cases. 3) Build governed data sources. 4) Train power users — create champions. 5) Build a template library. 6) Create a data catalogue.',tip:'"Self-service fails when: users do not trust the data, data is undocumented, no guardrails, no training. It succeeds when: the foundation is governed, tools are accessible, there are champions, and ongoing support exists."'}
+  ],
+  analytical:[
+    {q:'A key metric dropped 20% this week. How do you diagnose it?',diff:'m',a:'1) Verify it is real (not a tracking issue). 2) Isolate when it started. 3) Segment — by region, channel, product, cohort. 4) Compare to external factors. 5) Form a hypothesis, validate with data. 6) Present with confidence level.',tip:'"Practice the structure until automatic: Verify → When → Where → What else changed → Hypothesis → Evidence. Never jump to a conclusion without verifying the data first."'},
+    {q:'How would you measure success of a new feature launched in a product?',diff:'m',a:'Define success before launch: primary metric to move, guardrail metrics (must not decrease). A/B test or pre-post with control group. Track primary metric + engagement + secondary business metrics for 2-4 weeks.',tip:'"Common mistake: only measuring feature adoption. Success means the feature drove a business outcome. \'30% clicked the button\' is vanity. \'Users who clicked retained at 2x the rate\' is success."'},
+    {q:'Average vs median — when do you use which?',diff:'m',a:'Average when distribution is roughly symmetric with no extreme outliers. Median when distribution is skewed or outliers would distort the average. Classic: average salary pulled up by a few high earners.',tip:'"A client wanted \'average order value\' for a segment. Three customers had ₹100K orders — pulling average to ₹18K vs a median of ₹3K. Median was honest for a business that was 95% small orders."'},
+    {q:'How would you approach an A/B test analysis?',diff:'h',a:'1) Define hypothesis and primary metric before test starts. 2) Calculate required sample size. 3) Run for full weeks to avoid day-of-week bias. 4) Check for novelty effect. 5) Use t-test or chi-squared. 6) Report effect size, confidence interval, p-value, and practical significance.',tip:'"Statistical significance ≠ business significance. A 0.1% conversion improvement may be statistically significant but not worth the engineering cost. Always frame in business terms: \'This generates ₹X additional revenue per month.\'"'},
+    {q:'What is Simpson\'s Paradox and why does it matter for BI?',diff:'h',a:'A trend appears in several groups separately but disappears or reverses when groups are combined — because of different group sizes or compositions affecting the aggregate.',tip:'"In BI: always check segment-level metrics alongside overall metrics. When a metric looks good in aggregate but you cannot explain it at segment level — investigate Simpson\'s Paradox."'},
+    {q:'How do you handle missing data in an analysis?',diff:'m',a:'First understand why it is missing: MCAR (safe to drop), MNAR (dropping introduces bias). Options: drop rows (if MCAR and small %), impute with mean/median/mode, model-based imputation, or flag missingness as its own variable.',tip:'"Never silently drop missing data. Investigate why — sometimes missing = a real business event. A customer who made no orders is a churned customer, not a data error. That distinction changes the entire analysis."'},
+    {q:'What metrics would you track for an e-commerce business?',diff:'m',a:'Acquisition: traffic, CAC, conversion. Engagement: session duration, bounce rate. Monetisation: revenue, AOV, take rate. Retention: repeat purchase, churn, LTV. Satisfaction: NPS, return rate.',tip:'"I structure metrics as a funnel: Acquire → Convert → Retain → Expand. At each stage: a rate and a cost. The business goal is to improve rates and reduce costs simultaneously."'},
+    {q:'You are given an unknown dataset. Walk me through your exploratory analysis.',diff:'m',a:'1) What does each column represent? What does a row represent? What is the grain? 2) Summary statistics: distributions, nulls, cardinality, outliers. 3) Key relationships. 4) Anomalies. 5) Does the data have what I need to answer the question?',tip:'"Always ask: what does one row represent? Getting this wrong wastes hours. In a transaction table, one row = one transaction. If you aggregate the wrong grain, every number is wrong."'}
+  ],
+  career:[
+    {q:'Why are you transitioning from BI to AI/ML roles?',diff:'e',a:'AI is transforming what BI means. The dashboards I have built for 6 years are becoming the foundation for AI systems that answer business questions directly. I want to build that layer — not just maintain the visualisation on top. My BI background makes me more effective in AI, not less.',tip:'"Do not apologise for your BI background. Reframe it: \'6 years of BI gave me something most AI engineers lack — I understand which business questions matter, what data quality issues kill AI projects, and how to communicate to stakeholders who are not technical.\'"'},
+    {q:'What AI projects have you built?',diff:'m',a:'Lead with Neural Architect, PreRoute, and Claude Workways. For each: the business problem, the AI architecture chosen and why, the technical components (LangChain, RAG, agents), and the outcome. These are production-grade tools with real users, not toy projects.',tip:'"Have the live URLs ready on your phone. \'Would you like to see a live demo?\' Interviewers almost always say yes. A working demo outweighs 10 minutes of explaining."'},
+    {q:'Why should we hire a BI analyst for an AI role?',diff:'h',a:'Because the skill gap in AI is not technical — it is business judgment. Most AI engineers can build a RAG pipeline. Far fewer can identify which business problem it should solve, quantify its value, and present it to a CFO. I bring both.',tip:'"This tests whether you are defensive about your background or confident in it. Confident is correct. You are not compensating — you are adding business depth that most pure AI candidates lack."'},
+    {q:'How is building AI applications different from building Tableau dashboards?',diff:'m',a:'Both require: understanding the business problem, the data architecture, and the user need. Differences: AI outputs are probabilistic (not deterministic), they require evaluation frameworks not just QA, and model behaviour can change with the same input.',tip:'"In Tableau, if the calculation is right, the number is right. In AI, if the prompt is right, the output is usually right — but not always. That probabilistic nature requires evaluation and monitoring from day one."'},
+    {q:'Where do you see yourself in 3 years?',diff:'e',a:'In a senior AI Solutions Architect or AI Lead role where AI is genuinely transforming business operations. I want to take AI from PoC to production, manage a team of AI engineers, and own the AI strategy for a business unit.',tip:'"Be specific and be ambitious. Vague answers signal low self-awareness. Specific answers signal you have thought about your trajectory and are driving toward something clear."'},
+    {q:'What is your biggest weakness as an AI candidate?',diff:'h',a:'Be honest and show what you are doing about it. "I do not have formal ML training in model architecture or deep maths. I focus on applied AI — LLMs, RAG, agentic systems — where my BI background is an advantage. I am actively working through 3Blue1Brown Neural Networks to build intuition for deeper concepts."',tip:'"Never say \'working too hard\' or \'perfectionist\'. A real weakness paired with what you are doing about it shows maturity. Interviewers always ask follow-up questions about weakness answers."'},
+    {q:'How do you stay current with AI developments?',diff:'e',a:'Weekly: The Batch newsletter (Andrew Ng), TLDR AI, Latent Space podcast. Monthly: one DeepLearning.AI short course. Always: build something with whatever I am learning. Every concept in this programme was applied to one of my three active builds.',tip:'"The best answer is specific. Not \'I read about AI\' but \'I read The Batch, listen to Latent Space on my commute, and applied prompt caching from Anthropic docs to Neural Architect last week.\' Specificity signals you actually do it."'}
+  ]
+};
+
+const BUILDS = [
+  {id:'neural',icon:'🧠',name:'Neural Architect',desc:'Google AI ecosystem gateway — personalized AI learning paths. Your #1 priority build.',tag:'AI · LLM · Product Design',priority:1},
+  {id:'preroute',icon:'🗺️',name:'PreRoute',desc:'Career guidance app for students entering corporate. Priority #2.',tag:'AI · Product · App',priority:2},
+  {id:'workways',icon:'⚡',name:'Claude Workways',desc:'AI-powered workflow automation dashboard. Priority #3.',tag:'AI · Automation · Tools',priority:3}
+];
+
+const BUILDS_QA = {
+  neural:[
+    {q:'Walk me through the architecture of Neural Architect.',tag:'System Design',a:'Neural Architect is a single-page application serving as a Google AI ecosystem gateway. The frontend is a rich HTML/JS application with an orbital map visualisation. The AI layer uses Anthropic API calls for personalised path generation — when a user selects their skill level and goals, a structured prompt generates a customised learning path. Design goal: zero backend infrastructure — all AI calls happen client-side, eliminating server costs and simplifying deployment.',tip:'"Lead with the architecture decision, not the features. \'I chose client-side API calls over a backend to eliminate infrastructure cost, accepting the tradeoff of API key exposure in demo mode.\' That trade-off reasoning signals architectural maturity."'},
+    {q:'What problem does Neural Architect solve and why does it matter?',tag:'Product Thinking',a:'Google\'s AI ecosystem has 40+ tools across 6 categories — most users have no idea what to use for their specific need. Neural Architect solves the discovery problem: given a user\'s background and goal, it surfaces the right tools and generates a personalised learning path. The market context: India has millions of developers and students overwhelmed by the AI tooling landscape.',tip:'"This is the product thinking answer. Any interviewer at a product company will ask this. You identified a real user problem, defined a target user, and built toward a specific outcome."'},
+    {q:'How would you scale Neural Architect to 10,000 users?',tag:'Architecture',a:'Current state: client-side API, no backend, no auth, no rate limiting. To scale: 1) Backend API layer (FastAPI) to proxy API calls and add rate limiting. 2) User auth (Firebase or Supabase) for personalisation and progress tracking. 3) Redis caching layer for common path queries. 4) Analytics to track which paths are generated and which tools users actually use.',tip:'"This shows you think beyond the demo. \'Works for 1\' vs \'works for 10,000\' is the architecture conversation interviewers want at senior levels."'},
+    {q:'What would you do differently if you built Neural Architect again?',tag:'Reflection',a:'Three things: 1) Backend from day one — client-side API keys are a security issue in production. 2) User sessions and persistence — the path disappears on refresh. 3) Instrument everything from day one — without data, I cannot improve the product.',tip:'"Interviewers love this question — tests self-awareness and intellectual honesty. Acknowledge real gaps, not cosmetic ones. \'I would add better error handling\' is weak. \'I would instrument from day one\' shows product maturity."'},
+    {q:'How does Neural Architect demonstrate AI Solutions Architect skills?',tag:'Career Bridge',a:'Five things: 1) AI pattern selection — chose prompt engineering over RAG because the knowledge is static. 2) Product thinking — identified a real user problem and scoped an MVP. 3) UI/UX for AI — the orbital visualization makes a complex ecosystem navigable. 4) Cost awareness — zero infrastructure cost by design. 5) Iterative development — built in clear phases with milestones.',tip:'"Every portfolio build should have an architecture decision record — what you chose, why, and what you would change. That document is the difference between \'made an app\' and \'designed a system\'."'}
+  ],
+  preroute:[
+    {q:'Walk me through PreRoute\'s technical architecture.',tag:'System Design',a:'PreRoute is a React Native application targeting Android-first users (students and early professionals). Core features: career path selection, skill assessment, and a personalised roadmap generator. The AI layer uses Claude API for two things: 1) generating personalised career paths based on user inputs, and 2) an agent-based feature that searches current job postings and maps skill gaps.',tip:'"For mobile AI apps, the key architecture question is: where does AI inference happen? Client-side vs server-side. For PreRoute, server-side makes sense because career guidance requires current job market data that cannot live on the device."'},
+    {q:'What is the most complex AI feature in PreRoute?',tag:'Technical Depth',a:'The agentic career path recommender. Two-step pipeline: Step 1 — user profile passed to Claude with structured prompt to extract skills, gaps, and target role. Step 2 — agent with web search and job query tools finds current postings for target role, extracts required skills, compares to user profile, generates a prioritised gap-closing learning plan. The agent loop runs 3-5 iterations.',tip:'"When explaining an agentic feature, always describe the loop: starting state, tools available, exit condition, final output. This shows you understand agent architecture, not just that you \'used LangChain\'."'},
+    {q:'Who is the target user for PreRoute and how did you validate that?',tag:'Product Thinking',a:'Target user: students in Grade 11-12, diploma programs, and early engineering graduates (ages 17-23) in India deciding which career stream to enter. The problem: education teaches subjects, not career readiness. Validation: based on conversations with college students and the real observation that most graduates have no structured job preparation.',tip:'"User validation does not need a formal survey. Knowing one real person with this exact problem — and building for them — is valid validation. Naming a real person who represents your target user is more credible than abstract \'market research\'."'},
+    {q:'How would you measure PreRoute\'s success?',tag:'Analytics',a:'North Star: user activation on the AI path generator (did they complete the profile and receive a path?). Secondary: weekly active users, job application rate at 30-60 days, self-reported skill improvement at 90 days. Guardrail: path quality score (do users find recommendations relevant?).',tip:'"Always have a North Star metric for any product you built. It is the single metric best capturing whether the product delivers value. For a career guidance app, it is not installs or DAU — it is whether users follow the paths and improve outcomes."'}
+  ],
+  workways:[
+    {q:'What is Claude Workways and what problem does it solve?',tag:'Product Thinking',a:'Claude Workways is a workflow automation and build management dashboard for people who use Claude to build things — creators, freelancers, indie developers in the Indian tech/AI space. The problem: managing multiple concurrent Claude-powered projects across different contexts means losing track of what prompts worked, what builds are in progress, and what to work on next.',tip:'"This is interesting in interviews because it shows meta-awareness — you built a tool to manage your own AI building process. \'I identified friction in my own workflow and automated it\' is a strong story."'},
+    {q:'What AI capabilities does Claude Workways use?',tag:'Technical Depth',a:'Three layers: 1) Content generation — YouTube channel management module uses Claude API to generate scripts, hooks, and SEO briefs from a topic. 2) Scheduling intelligence — Gmail integration uses Claude to draft scheduling emails based on content calendar. 3) Performance analysis (planned): Claude analyses channel metrics and recommends content adjustments.',tip:'"AI augmenting a creative workflow rather than replacing it. I still write the actual scripts — Claude generates the first draft and structure. That framing (AI as co-pilot, not replacement) is right for most enterprise AI applications."'},
+    {q:'How does Workways demonstrate AI product design understanding?',tag:'Career Bridge',a:'Three things: 1) Prompt design — the content brief generator uses a carefully structured prompt with role, constraints, output format, and examples. 2) UX for AI — the dashboard surfaces AI suggestions in context, not as a separate AI panel. 3) Error handling — when the API call fails or returns off-format output, the UI degrades gracefully rather than breaking.',tip:'"AI product design differs from regular product design: the output is non-deterministic. Your UX must handle the full distribution of outputs. Show that you design for failure cases, and you show architectural maturity."'}
+  ]
+};
+
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+let done = JSON.parse(localStorage.getItem('ph_done2') || '[]');
+let skipped = JSON.parse(localStorage.getItem('ph_skip2') || '[]');
+let startDate = localStorage.getItem('ph_start2') || null;
+let currentMonth = 0, currentWeek = 0, currentBiCat = 'sql', currentBuild = 'neural';
+
+if(!startDate) {
+  startDate = new Date().toISOString().split('T')[0];
+  localStorage.setItem('ph_start2', startDate);
+}
+
+// ═══════════════════════════════════════════════════════
+// UTILITY
+// ═══════════════════════════════════════════════════════
+function daysSinceStart() {
+  const start = new Date(startDate);
+  const now = new Date();
+  return Math.floor((now - start) / 86400000);
+}
+
+function getDayKey(mi, wi, di) { return `m${mi}w${wi}d${di}`; }
+
+function getTotalDays() {
+  return AI_MONTHS.reduce((a,m)=>a+m.weeks.reduce((b,w)=>b+w.days.length,0),0);
+}
+
+function getDoneCount() { return done.length; }
+
+function getStreak() {
+  let streak = 0;
+  let d = new Date();
+  while(true) {
+    const key = d.toISOString().split('T')[0];
+    if(done.includes('day_'+key) || skipped.includes('day_'+key)) streak++;
+    else break;
+    d.setDate(d.getDate()-1);
+    if(streak > 300) break;
+  }
+  return streak;
+}
+
+function getScheduledDay() {
+  const daysSince = daysSinceStart();
+  let idx = 0;
+  for(let mi=0;mi<AI_MONTHS.length;mi++) {
+    for(let wi=0;wi<AI_MONTHS[mi].weeks.length;wi++) {
+      for(let di=0;di<AI_MONTHS[mi].weeks[wi].days.length;di++) {
+        if(idx === daysSince) return {mi,wi,di,idx};
+        idx++;
+      }
+    }
+  }
+  return null;
+}
+
+function getMissedCount() {
+  const today = daysSinceStart();
+  let missed = 0;
+  let idx = 0;
+  for(let mi=0;mi<AI_MONTHS.length&&idx<today;mi++) {
+    for(let wi=0;wi<AI_MONTHS[mi].weeks.length&&idx<today;wi++) {
+      for(let di=0;di<AI_MONTHS[mi].weeks[wi].days.length&&idx<today;di++) {
+        const key = getDayKey(mi,wi,di);
+        if(!done.includes(key) && !skipped.includes(key)) missed++;
+        idx++;
+      }
+    }
+  }
+  return missed;
+}
+
+// ═══════════════════════════════════════════════════════
+// TODAY PANEL
+// ═══════════════════════════════════════════════════════
+function renderToday() {
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const now = new Date();
+  const dow = now.getDay();
+  const isWeekend = dow === 0 || dow === 6;
+
+  document.getElementById('todayDate').textContent = `${days[dow]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+  document.getElementById('streakNum').textContent = getStreak();
+
+  // Today's tasks based on day of week
+  const tasks = getTodayTasks(isWeekend, dow);
+  const missedCount = getMissedCount();
+
+  // Catch-up alert
+  const catchup = document.getElementById('catchupAlert');
+  const catchupText = document.getElementById('catchupText');
+  if(missedCount > 0) {
+    catchup.classList.add('visible');
+    if(missedCount === 1) {
+      catchupText.textContent = `You missed 1 day. Today: complete your catch-up task first (30 extra mins), then today's planned task. You are back on track.`;
+    } else if(missedCount <= 3) {
+      catchupText.textContent = `You missed ${missedCount} days. This weekend, use Saturday to compress missed weekday content (2-3 items per day are catchable on a 5-hour Saturday). Do not try to catch up on weeknights.`;
+    } else {
+      catchupText.textContent = `You missed ${missedCount} days. Restart from where you left off — do not try to catch everything. Missing days pushes your 6-month goal slightly but does not break it. Consistency beats speed.`;
+    }
+  } else {
+    catchup.classList.remove('visible');
+  }
+
+  // Scheduled AI day
+  const sched = getScheduledDay();
+  let todayTitle = 'Today\'s plan';
+  let todaySub = '';
+  if(sched) {
+    const m = AI_MONTHS[sched.mi];
+    const w = m.weeks[sched.wi];
+    const d = w.days[sched.di];
+    todayTitle = d.topic;
+    todaySub = `M${m.id} · Week ${sched.wi+1} · ${w.theme}`;
+  }
+  document.getElementById('todayTitle').textContent = todayTitle;
+  document.getElementById('todaySub').textContent = todaySub;
+
+  // Render tasks
+  const container = document.getElementById('todayTasks');
+  container.innerHTML = tasks.map((t,i) => {
+    const key = 'today_task_'+i+'_'+now.toDateString();
+    const isDone = done.includes(key);
+    return `<div class="tb-task${isDone?' tdone':''}" onclick="toggleTodayTask('${key}',this)">
+      <div class="tb-chk">${isDone?'✓':''}</div>
+      <div class="tb-task-content">
+        <div class="tb-task-name">${t.name}</div>
+        <div class="tb-task-meta">${t.meta}</div>
+      </div>
+      <span class="tb-task-tag tag-${t.tag}">${t.tagLabel}</span>
+    </div>`;
+  }).join('');
+}
+
+function getTodayTasks(isWeekend, dow) {
+  if(isWeekend) {
+    if(dow === 6) return [ // Saturday
+      {name:'Neural Architect build session (priority)',meta:'10am–1pm · 3 focused hours on your flagship build',tag:'bld',tagLabel:'build'},
+      {name:'AI learning: apply this week\'s concept',meta:'1pm–2pm · wire what you learned into your build',tag:'ai',tagLabel:'AI'},
+      {name:'BI mock interview or SQL timed test',meta:'2pm–3pm · 30 questions, timed, no hints',tag:'bi',tagLabel:'BI prep'}
+    ];
+    return [ // Sunday
+      {name:'BI prep: 3 Q&As from the interview section',meta:'10am–11am · pick whichever category you are weakest in',tag:'bi',tagLabel:'BI prep'},
+      {name:'PreRoute or Workways build session',meta:'11am–2pm · advance whichever is behind',tag:'bld',tagLabel:'build'},
+      {name:'Week reflection: 5 things you learned',meta:'2pm–3pm · write in notes app, not just think it',tag:'ai',tagLabel:'reflect'}
+    ];
+  }
+  // Weeknight rotation
+  const nightMap = [
+    [{name:'AI concept study',meta:'9–10pm · today\'s scheduled AI topic from the roadmap',tag:'ai',tagLabel:'AI'},{name:'BI prep: 2 SQL questions',meta:'10–10:30pm · LeetCode or the SQL section',tag:'bi',tagLabel:'BI prep'}],
+    [{name:'AI hands-on coding',meta:'9–10pm · code along with today\'s tutorial',tag:'ai',tagLabel:'AI'},{name:'BI prep: 2 Tableau questions',meta:'10–10:30pm · open the Tableau Q&A section',tag:'bi',tagLabel:'BI prep'}],
+    [{name:'AI concept + notes',meta:'9–10pm · study and write key points by hand',tag:'ai',tagLabel:'AI'},{name:'BI prep: LeetCode SQL',meta:'10–10:30pm · 2 medium difficulty problems',tag:'bi',tagLabel:'BI prep'}],
+    [{name:'AI build: apply today\'s concept',meta:'9–10pm · wire what you learned into a real project',tag:'ai',tagLabel:'AI'},{name:'BI prep: stakeholder scenario',meta:'10–10:30pm · read one scenario Q&A and speak the answer aloud',tag:'bi',tagLabel:'BI prep'}],
+    [{name:'AI week review',meta:'9–10:30pm · note 5 things learned, plan next week',tag:'ai',tagLabel:'reflect'},{name:'Apply to 1 BI Senior Analyst role',meta:'Research one company, tailor resume, apply',tag:'bi',tagLabel:'BI prep'}]
+  ];
+  return nightMap[Math.min(dow-1, 4)] || nightMap[0];
+}
+
+function toggleTodayTask(key, el) {
+  if(done.includes(key)) done = done.filter(x=>x!==key);
+  else done.push(key);
+  localStorage.setItem('ph_done2', JSON.stringify(done));
+  el.classList.toggle('tdone', done.includes(key));
+  el.querySelector('.tb-chk').textContent = done.includes(key)?'✓':'';
+  updateStats();
+}
+
+function markTodayDone() {
+  const now = new Date();
+  const key = 'day_' + now.toISOString().split('T')[0];
+  if(!done.includes(key)) done.push(key);
+  // Also mark scheduled AI day
+  const sched = getScheduledDay();
+  if(sched) {
+    const dk = getDayKey(sched.mi, sched.wi, sched.di);
+    if(!done.includes(dk)) done.push(dk);
+  }
+  localStorage.setItem('ph_done2', JSON.stringify(done));
+  renderToday();
+  updateStats();
+  showConfetti();
+}
+
+function skipToday() {
+  const now = new Date();
+  const key = 'day_' + now.toISOString().split('T')[0];
+  if(!skipped.includes(key)) skipped.push(key);
+  localStorage.setItem('ph_skip2', JSON.stringify(skipped));
+  alert('Skipped ✓ — no streak break for personal reasons. The catch-up system will suggest how to catch up when you return.');
+  renderToday();
+}
+
+function showConfetti() {
+  for(let i=0;i<12;i++) {
+    const c = document.createElement('div');
+    c.style.cssText = `position:fixed;width:8px;height:8px;border-radius:50%;background:${['#6c5ce7','#00cec9','#00b894','#fdcb6e','#fd79a8'][Math.floor(Math.random()*5)]};left:${Math.random()*100}vw;top:20vh;z-index:9999;pointer-events:none;animation:confetti 1s ease ${Math.random()*0.5}s forwards`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),1500);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// AI SECTION
+// ═══════════════════════════════════════════════════════
+function renderMonthTabs() {
+  document.getElementById('monthTabs').innerHTML = AI_MONTHS.map((m,i)=>`
+    <button class="mtab${i===0?' active':''}" onclick="showMonth(${i})" id="mtab${i}" style="${i===currentMonth?'background:'+m.color+';border-color:'+m.color+';color:'+(i===1||i===3||i===5?'#000':'#fff'):''}">
+      <span class="m-dot" style="background:${m.color}"></span>M${m.id}: ${m.label}
+    </button>`).join('');
+}
+
+function showMonth(idx) {
+  currentMonth = idx; currentWeek = 0;
+  document.querySelectorAll('.mtab').forEach((t,i)=>{
+    t.classList.toggle('active',i===idx);
+    const m = AI_MONTHS[i];
+    t.style.background = i===idx ? m.color : '';
+    t.style.borderColor = i===idx ? m.color : '';
+    t.style.color = i===idx ? (i===1||i===3||i===5?'#000':'#fff') : '';
+  });
+  renderMonth(idx);
+}
+
+function renderMonth(mi) {
+  const m = AI_MONTHS[mi];
+  const total = m.weeks.reduce((a,w)=>a+w.days.length,0);
+  const comp = m.weeks.reduce((a,w)=>a+w.days.filter((_,di)=>done.includes(getDayKey(mi,w,di))||done.includes(`m${mi}w${AI_MONTHS[mi].weeks.indexOf(w)}d${di}`)).length,0);
+  let realComp = 0;
+  m.weeks.forEach((w,wi)=>w.days.forEach((_,di)=>{ if(done.includes(getDayKey(mi,wi,di))) realComp++; }));
+  const pct = Math.round(realComp/total*100);
+  document.getElementById('monthContent').innerHTML = `
+    <div class="month-hdr">
+      <div>
+        <div class="mh-tag" style="color:${m.color}">Month ${m.id} of 6</div>
+        <div class="mh-title">${m.label}</div>
+        <div class="mh-goal">${m.goal}</div>
+        <div class="mh-cert">🎓 ${m.cert}</div>
+        <div style="margin-top:10px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:11px;color:var(--mu2);">Month progress</span><span style="font-size:11px;font-family:'DM Mono',monospace;color:${m.color};">${realComp} / ${total} days · ${pct}%</span></div>
+          <div class="pbar"><div class="pbar-fill" style="width:${pct}%;background:${m.color};"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="wtabs">${m.weeks.map((w,i)=>`<button class="wtab${i===0?' active':''}" onclick="showWeek(${mi},${i})" id="wtab_${mi}_${i}">Week ${i+1}: ${w.theme}</button>`).join('')}</div>
+    <div id="weekContent"></div>`;
+  renderWeek(mi, 0);
+}
+
+function showWeek(mi, wi) {
+  currentWeek = wi;
+  document.querySelectorAll('.wtab').forEach((t,i)=>t.classList.toggle('active',i===wi));
+  renderWeek(mi, wi);
+}
+
+function renderWeek(mi, wi) {
+  const w = AI_MONTHS[mi].weeks[wi];
+  const isWkndTheme = w.theme.includes('build') || w.theme.includes('Build');
+  document.getElementById('weekContent').innerHTML = `
+    <div class="wk-hdr"><div class="wk-n">Week ${wi+1} of ${AI_MONTHS[mi].weeks.length}</div><div class="wk-theme">${w.theme}</div></div>
+    <div class="days">${w.days.map((d,di)=>{
+      const key = getDayKey(mi,wi,di);
+      const isDone = done.includes(key);
+      const isWknd = d.day==='Sat'||d.day==='Sun';
+      const typeMap={c:'tc',k:'tk',b:'tb2',r:'tr'};
+      const typeLbl={c:'concept',k:'hands-on',b:'build',r:'reflect'};
+      return `<div class="dcard${isDone?' done':''}${isWknd?' wknd':''}" id="dc_${mi}_${wi}_${di}">
+        <div class="dtop" onclick="toggleDay(${mi},${wi},${di})">
+          <div class="dchk" onclick="event.stopPropagation();toggleDone('${key}',${mi},${wi},${di})">${isDone?'✓':''}</div>
+          <div class="dlbl">${d.day}</div>
+          <div class="dcnt"><div class="dtpc">${d.topic}</div><div class="ddsc">${d.desc}</div></div>
+          <div class="drgt"><span class="ddur">${d.dur}</span><span class="tbdg ${typeMap[d.type]}">${typeLbl[d.type]}</span></div>
+        </div>
+        <div class="ddetail" id="dd_${mi}_${wi}_${di}">
+          <div class="dgrid">
+            <div>
+              <div class="expl"><h5>What this actually means</h5><p>${d.explain}</p><div class="anlgy">💡 ${d.analogy}</div></div>
+              ${d.video?`<a href="${d.video}" target="_blank" class="vlink"><div class="vico">▶</div><div class="vmeta"><div class="vtl">${d.vl}</div><div class="vsb">Watch · learn · come back and build</div></div><span style="color:var(--mu)">↗</span></a>`:'<div class="anim-panel" style="margin-top:9px;"><div style="font-size:11px;color:var(--mu);">Practice day — build time, not watch time.</div></div>'}
+            </div>
+            <div class="anim-panel">${getAnim(d.type)}</div>
+          </div>
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+}
+
+function getAnim(type) {
+  if(type==='c') return `<div class="flow"><div class="fbox" style="background:rgba(124,109,250,0.1);color:#a89cf7;border:1px solid rgba(124,109,250,0.18);">token</div><span class="farr">→</span><div class="fbox" style="background:rgba(0,206,201,0.08);color:#00cec9;border:1px solid rgba(0,206,201,0.15);">embed</div><span class="farr">→</span><div class="fbox" style="background:rgba(249,115,22,0.08);color:#fb923c;border:1px solid rgba(249,115,22,0.15);">predict</div></div><div class="anim-lbl">LLM core loop</div>`;
+  if(type==='b') return `<div class="flow"><div class="fbox" style="background:rgba(0,206,201,0.08);color:#00cec9;border:1px solid rgba(0,206,201,0.15);">build</div><span class="farr">→</span><div class="fbox" style="background:rgba(249,115,22,0.08);color:#fb923c;border:1px solid rgba(249,115,22,0.15);">ship</div><span class="farr">→</span><div class="fbox" style="background:rgba(0,184,148,0.08);color:#00b894;border:1px solid rgba(0,184,148,0.15);">learn</div></div><div class="anim-lbl">build loop</div>`;
+  if(type==='k') return `<div class="flow"><div class="fbox" style="background:rgba(124,109,250,0.08);color:#a89cf7;border:1px solid rgba(124,109,250,0.15);">read</div><span class="farr">→</span><div class="fbox" style="background:rgba(0,206,201,0.08);color:#00cec9;border:1px solid rgba(0,206,201,0.15);">code</div><span class="farr">→</span><div class="fbox" style="background:rgba(253,121,168,0.08);color:#fd79a8;border:1px solid rgba(253,121,168,0.15);">apply</div></div><div class="anim-lbl">hands-on loop</div>`;
+  return `<div style="font-size:26px;animation:of 3s ease-in-out infinite">🪞</div><div class="anim-lbl">reflect · consolidate · own it</div>`;
+}
+
+function toggleDay(mi, wi, di) {
+  const el = document.getElementById(`dd_${mi}_${wi}_${di}`);
+  const card = document.getElementById(`dc_${mi}_${wi}_${di}`);
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.ddetail.open').forEach(d=>d.classList.remove('open'));
+  document.querySelectorAll('.dcard.expanded').forEach(c=>c.classList.remove('expanded'));
+  if(!isOpen){el.classList.add('open');card.classList.add('expanded');}
+}
+
+function toggleDone(key, mi, wi, di) {
+  if(done.includes(key)) done=done.filter(x=>x!==key);
+  else { done.push(key); showConfetti(); }
+  localStorage.setItem('ph_done2', JSON.stringify(done));
+  const card = document.getElementById(`dc_${mi}_${wi}_${di}`);
+  card.classList.toggle('done', done.includes(key));
+  card.querySelector('.dchk').textContent = done.includes(key)?'✓':'';
+  // Check if double-completing: if this day is ahead of today's schedule
+  const sched = getScheduledDay();
+  let idx = 0;
+  let thisIdx = -1;
+  outer: for(let m=0;m<AI_MONTHS.length;m++) for(let w=0;w<AI_MONTHS[m].weeks.length;w++) for(let d=0;d<AI_MONTHS[m].weeks[w].days.length;d++) { if(m===mi&&w===wi&&d===di){thisIdx=idx;break outer;} idx++; }
+  if(sched && thisIdx > sched.idx && done.includes(key)) {
+    setTimeout(()=>alert('🚀 Ahead of schedule! Nice work — you completed tomorrow\'s task today. Tomorrow will be lighter. Keep going!'), 100);
+  }
+  updateStats();
+}
+
+// ═══════════════════════════════════════════════════════
+// STATS
+// ═══════════════════════════════════════════════════════
+function updateStats() {
+  const total = getTotalDays();
+  const comp = getDoneCount();
+  const pct = Math.round(comp/total*100);
+  const el = document.getElementById('progCards');
+  if(el) el.innerHTML = `
+    <div class="pcard"><div class="pcard-n" style="color:#a89cf7">${done.filter(k=>k.startsWith('m')).length}</div><div class="pcard-l">Days done</div></div>
+    <div class="pcard"><div class="pcard-n" style="color:#00cec9">${total}</div><div class="pcard-l">Total days</div></div>
+    <div class="pcard"><div class="pcard-n" style="color:var(--am)">~558</div><div class="pcard-l">Total hours</div></div>
+    <div class="pcard"><div class="pcard-n" style="color:var(--gr)">${pct}%</div><div class="pcard-l">Complete</div></div>`;
+  const mb = document.getElementById('monthBars');
+  if(mb) {
+    mb.innerHTML = `<div style="font-size:12px;font-weight:500;margin-bottom:10px;">Month-by-month progress</div>` + AI_MONTHS.map((m,mi)=>{
+      const total2 = m.weeks.reduce((a,w)=>a+w.days.length,0);
+      let comp2 = 0;
+      m.weeks.forEach((w,wi)=>w.days.forEach((_,di)=>{ if(done.includes(getDayKey(mi,wi,di))) comp2++; }));
+      const pct2 = Math.round(comp2/total2*100);
+      return `<div class="pbar-row"><span class="pbar-label" style="color:${m.color}">M${m.id}: ${m.label}</span><span class="pbar-pct">${comp2}/${total2} · ${pct2}%</span></div><div class="pbar"><div class="pbar-fill" style="width:${pct2}%;background:${m.color};"></div></div>`;
+    }).join('');
+  }
+  renderToday();
+}
+
+// ═══════════════════════════════════════════════════════
+// BI SECTION
+// ═══════════════════════════════════════════════════════
+function renderBiCats() {
+  document.getElementById('biCats').innerHTML = BI_CATEGORIES.map(c=>`
+    <div class="bi-cat${c.id===currentBiCat?' active':''}" onclick="showBiCat('${c.id}')">
+      <div class="bci">${c.icon}</div><div class="bcn">${c.name}</div><div class="bcs">${c.sub}</div><div class="bcc">${c.count}</div>
+    </div>`).join('');
+  renderBiQA(currentBiCat);
+}
+
+function showBiCat(id) {
+  currentBiCat = id;
+  document.querySelectorAll('.bi-cat').forEach(c=>{
+    const matches = c.getAttribute('onclick') && c.getAttribute('onclick').includes(`'${id}'`);
+    c.classList.toggle('active', matches);
+  });
+  renderBiQA(id);
+}
+
+function renderBiQA(cat) {
+  const qs = BI_QA[cat]||[];
+  document.getElementById('biQA').innerHTML = `<div class="qa-list">${qs.map((q,i)=>`
+    <div class="qa-card" id="qa_${cat}_${i}">
+      <div class="qa-top" onclick="toggleQA('${cat}',${i})">
+        <span class="qa-num">Q${String(i+1).padStart(2,'0')}</span>
+        <span class="qa-q">${q.q}</span>
+        <span class="qa-diff diff-${q.diff}">${q.diff==='e'?'easy':q.diff==='m'?'medium':'hard'}</span>
+        <span class="qa-chev">▾</span>
+      </div>
+      <div class="qa-ans" id="qaa_${cat}_${i}">
+        <div class="ans-box">
+          <div class="ans-label">Strong answer</div>
+          <div class="ans-text">${q.a}</div>
+          ${q.code?`<div class="code-block">${q.code}</div>`:''}
+          <div class="ans-tip">💡 Interview tip: ${q.tip}</div>
+        </div>
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+function toggleQA(cat, i) {
+  const el = document.getElementById(`qaa_${cat}_${i}`);
+  const card = document.getElementById(`qa_${cat}_${i}`);
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.qa-ans.open').forEach(e=>e.classList.remove('open'));
+  document.querySelectorAll('.qa-card.open-qa').forEach(c=>c.classList.remove('open-qa'));
+  if(!isOpen){el.classList.add('open');card.classList.add('open-qa');}
+}
+
+// ═══════════════════════════════════════════════════════
+// BUILDS SECTION
+// ═══════════════════════════════════════════════════════
+function renderBuilds() {
+  document.getElementById('buildsGrid').innerHTML = BUILDS.map(b=>`
+    <div class="build-card${b.id===currentBuild?' active':''}" onclick="showBuild('${b.id}')">
+      <div class="build-icon">${b.icon}</div>
+      <div class="build-name">${b.name} ${b.priority===1?'⭐':''}</div>
+      <div class="build-desc">${b.desc}</div>
+      <span class="build-tag">${b.tag}</span>
+    </div>`).join('');
+  renderBuildsQA(currentBuild);
+}
+
+function showBuild(id) {
+  currentBuild = id;
+  document.querySelectorAll('.build-card').forEach(c=>{
+    const matches = c.getAttribute('onclick') && c.getAttribute('onclick').includes(`'${id}'`);
+    c.classList.toggle('active', matches);
+  });
+  renderBuildsQA(id);
+}
+
+function renderBuildsQA(id) {
+  const qs = BUILDS_QA[id]||[];
+  const build = BUILDS.find(b=>b.id===id);
+  document.getElementById('buildsQA').innerHTML = `
+    <div style="margin-bottom:14px;padding:14px;background:var(--s1);border:1px solid var(--bd);border-radius:10px;">
+      <div style="font-size:10px;font-family:'DM Mono',monospace;color:var(--mu);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;">How to talk about this build in interviews</div>
+      <div style="font-size:12px;color:var(--mu2);line-height:1.7;">These are the exact questions you will be asked when you mention <strong style="color:var(--tx)">${build.name}</strong>. Every answer is framed as an architecture decision record, not a feature list.</div>
+    </div>
+    <div class="bqa-list">${qs.map((q,i)=>`
+      <div class="bqa-card" id="bqa_${id}_${i}">
+        <div class="bqa-top" onclick="toggleBQA('${id}',${i})">
+          <span class="bqa-q">${q.q}</span><span class="bqa-tag">${q.tag}</span><span class="bqa-chev">▾</span>
+        </div>
+        <div class="bqa-ans" id="bqaa_${id}_${i}">
+          <div class="bqa-box"><div class="bqa-label">How to answer this</div><div class="bqa-text">${q.a}</div><div class="bqa-tip">💡 Delivery tip: ${q.tip}</div></div>
+        </div>
+      </div>`).join('')}</div>`;
+}
+
+function toggleBQA(id, i) {
+  const el = document.getElementById(`bqaa_${id}_${i}`);
+  const card = document.getElementById(`bqa_${id}_${i}`);
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.bqa-ans.open').forEach(e=>e.classList.remove('open'));
+  document.querySelectorAll('.bqa-card.open-bqa').forEach(c=>c.classList.remove('open-bqa'));
+  if(!isOpen){el.classList.add('open');card.classList.add('open-bqa');}
+}
+
+// ═══════════════════════════════════════════════════════
+// SECTION SWITCHER
+// ═══════════════════════════════════════════════════════
+function showSec(id) {
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  document.querySelector('.ntab.'+id).classList.add('active');
+}
+
+// ═══════════════════════════════════════════════════════
+// WEEK EMAIL GENERATOR
+// ═══════════════════════════════════════════════════════
+function generateWeekEmail() {
+  const sched = getScheduledDay();
+  const now = new Date();
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  let email = `Subject: This week's career hub plan — ${now.toDateString()}\n\n`;
+  email += `Hi Prithvi,\n\nHere is your plan for the week ahead.\n\n`;
+  email += `📊 OVERALL PROGRESS: ${done.filter(k=>k.startsWith('m')).length} / ${getTotalDays()} days complete\n`;
+  email += `🔥 Current streak: ${getStreak()} days\n\n`;
+  email += `━━━━━━━━━━━━━━━━━━━━━━\nWEEKNIGHT SCHEDULE (Mon–Fri)\n━━━━━━━━━━━━━━━━━━━━━━\n`;
+  email += `9:00–10:00pm → AI concept study (from roadmap)\n`;
+  email += `10:00–10:30pm → BI interview prep (SQL or Tableau Q&As)\n\n`;
+  email += `━━━━━━━━━━━━━━━━━━━━━━\nWEEKEND PLAN\n━━━━━━━━━━━━━━━━━━━━━━\n`;
+  email += `Saturday 10am–3pm → Neural Architect build session (PRIORITY)\n`;
+  email += `Sunday 10am–12pm → BI mock interview or SQL timed test\n`;
+  email += `Sunday 12pm–3pm → PreRoute or Workways, or rest\n\n`;
+  if(sched) {
+    const m = AI_MONTHS[sched.mi];
+    const w = m.weeks[sched.wi];
+    const d = w.days[sched.di];
+    email += `━━━━━━━━━━━━━━━━━━━━━━\nTODAY'S SCHEDULED AI TOPIC\n━━━━━━━━━━━━━━━━━━━━━━\n`;
+    email += `${d.topic}\n${d.desc}\n${d.dur} · ${w.theme}\n`;
+    if(d.video) email += `Watch: ${d.vl}\n${d.video}\n`;
+  }
+  email += `\n━━━━━━━━━━━━━━━━━━━━━━\nREMINDER\n━━━━━━━━━━━━━━━━━━━━━━\n`;
+  email += `Weeknights: CONSUME (learn, study, read)\n`;
+  email += `Weekends: CREATE (build, apply, ship)\n\n`;
+  email += `Open your career hub: save it as a home screen shortcut on your phone.\n\n`;
+  email += `You are building something real. Keep going.\n— Your Career Hub`;
+  
+  const box = document.getElementById('weekEmailBox');
+  const btn = document.getElementById('copyEmailBtn');
+  box.textContent = email;
+  box.style.display = 'block';
+  btn.style.display = 'flex';
+}
+
+function copyEmail() {
+  const text = document.getElementById('weekEmailBox').textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    document.getElementById('copyEmailBtn').textContent = '✓ Copied!';
+    setTimeout(()=>document.getElementById('copyEmailBtn').textContent='📋 Copy to clipboard',2000);
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+renderToday();
+renderMonthTabs();
+renderMonth(0);
+renderBiCats();
+renderBuilds();
+updateStats();
+</script>
+</body>
+</html>
